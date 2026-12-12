@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bootmanager a bootloader: czym się różnią, jak wyglądał start komputera od DOS-a i CONFIG.SYS przez MBR, LILO, GRUB, NTLDR i XOSL aż po UEFI, OpenCore i rEFInd. Ewolucja, oś czasu, tabele i praktyczne zasady bezpieczeństwa.">
+<link href="https://szymon-art-creator.github.io/bootloadery-i-bootmanagery.html" rel="canonical">
+<meta content="website" property="og:type">
+<meta content="pl_PL" property="og:locale">
+<meta content="Szymon-art" property="og:site_name">
+<meta content="Bootloadery i bootmanagery — Szymon-art" property="og:title">
+<meta content="Bootmanager a bootloader: czym się różnią, jak wyglądał start komputera od DOS-a i CONFIG.SYS przez MBR, LILO, GRUB, NTLDR i XOSL aż po UEFI, OpenCore i rEFInd. Ewolucja, oś czasu, tabele i praktyczne zasady bezpieczeństwa." property="og:description">
+<meta content="https://szymon-art-creator.github.io/bootloadery-i-bootmanagery.html" property="og:url">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="Szymon-art — muzyka, kino, retro, tajemnice i komputery" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" name="twitter:image">
+<meta content="Bootloadery i bootmanagery — Szymon-art" name="twitter:title">
+<meta content="Bootmanager a bootloader: czym się różnią, jak wyglądał start komputera od DOS-a i CONFIG.SYS przez MBR, LILO, GRUB, NTLDR i XOSL aż po UEFI, OpenCore i rEFInd. Ewolucja, oś czasu, tabele i praktyczne zasady bezpieczeństwa." name="twitter:description">
+<link href="favicon.ico" rel="icon" sizes="any">
+<link href="favicon.png" rel="icon" type="image/png">
+<title>Bootloadery i bootmanagery — Szymon-art</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#f0ebdd;
+  --bg2:#e6dfd0;
+  --panel:#ffffff;
+  --panel2:#201c3d;
+  --line:#c8c2b4;
+  --text:#17191c;
+  --muted:#5d5b55;
+  --lav:#b12f28;
+  --gold:#e6b83b;
+  --gold-dim:#c99b1b;
+  --code-bg:#100d20;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 340px);
+  color:var(--text);
+  font-family:Verdana,Geneva,"Segoe UI",Tahoma,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:var(--lav)}
+a:hover,a:focus{color:var(--gold)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 48px}
+.backlink{
+  display:inline-flex;align-items:center;min-height:44px;
+  margin-top:14px;color:var(--muted);text-decoration:none;font-size:.92rem;
+}
+.backlink:hover{color:var(--gold)}
+header.hero{padding:10px 0 8px}
+.kicker{
+  margin:0 0 6px;color:var(--gold);font-size:.8rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+h1{
+  margin:0 0 12px;font-size:2.15rem;line-height:1.2;font-weight:800;
+}
+h1 .accent{color:var(--lav)}
+.lede{margin:0;max-width:46em;color:var(--muted);font-size:1.06rem}
+.lede strong{color:var(--text)}
+nav.toc{
+  margin:26px 0 8px;padding:16px 18px;background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--radius);
+}
+nav.toc h2{margin:0 0 10px;font-size:1rem;color:var(--gold)}
+nav.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:34px}
+nav.toc li{margin:0 0 6px;break-inside:avoid}
+nav.toc a{text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{margin-top:38px}
+h2.sec{
+  margin:0 0 6px;font-size:1.5rem;line-height:1.25;
+  padding-bottom:8px;border-bottom:2px solid var(--line);
+}
+h2.sec .no{color:var(--gold);margin-right:.35em}
+h3{margin:22px 0 6px;font-size:1.13rem;color:var(--lav)}
+p{margin:0 0 12px}
+.sec-intro{color:var(--muted);max-width:48em}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px;margin:16px 0;
+}
+.panel.gold{border-color:var(--gold-dim)}
+.panel h3{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.grid2 .panel{margin:0}
+.role-name{font-size:1.2rem;font-weight:800;margin:0 0 2px}
+.role-name.manager{color:var(--gold)}
+.role-name.loader{color:var(--lav)}
+.role-sub{margin:0 0 10px;color:var(--muted);font-size:.9rem;font-style:italic}
+ul.tight,ol.tight{margin:6px 0 12px;padding-left:1.35em}
+ul.tight li,ol.tight li{margin-bottom:5px}
+code{
+  font-family:Consolas,"Lucida Console",Menlo,monospace;font-size:.92em;
+  background:var(--code-bg);border:1px solid var(--line);border-radius:5px;
+  padding:.05em .35em;color:var(--gold);
+}
+pre{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;overflow-x:auto;margin:12px 0 16px;
+  font-family:Consolas,"Lucida Console",Menlo,monospace;font-size:.88rem;line-height:1.55;
+}
+pre code{background:none;border:none;padding:0;color:var(--text)}
+pre .cm{color:var(--muted)}
+.note{color:var(--muted);font-size:.93rem}
+strong.hl{color:var(--gold)}
+table{
+  width:100%;border-collapse:collapse;margin:14px 0 20px;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  font-size:.94rem;
+}
+caption{
+  caption-side:top;text-align:left;padding:0 0 8px;
+  color:var(--muted);font-size:.92rem;font-style:italic;
+}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--panel2);color:var(--gold);font-size:.88rem;letter-spacing:.03em}
+tbody tr:last-child td{border-bottom:none}
+tbody th{color:var(--lav);font-weight:700;white-space:nowrap}
+td .tag{
+  display:inline-block;padding:.05em .55em;border-radius:999px;font-size:.8rem;font-weight:700;
+  border:1px solid var(--gold-dim);color:var(--gold);white-space:nowrap;
+}
+td .tag.lav{border-color:var(--lav);color:var(--lav)}
+td .tag.both{border-color:var(--muted);color:var(--text)}
+.flow{list-style:none;margin:18px 0;padding:0}
+.flow li{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 18px 14px 64px;margin:0 0 26px;
+}
+.flow li::after{
+  content:"▼";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);
+  color:var(--gold);font-size:.95rem;
+}
+.flow li:last-child{margin-bottom:6px}
+.flow li:last-child::after{content:""}
+.flow .step{
+  position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;
+  background:var(--gold);color:#f0ebdd;font-weight:800;display:flex;
+  align-items:center;justify-content:center;font-size:1rem;
+}
+.flow .fname{font-weight:800;font-size:1.05rem;margin:0 0 2px}
+.flow .fname span{color:var(--lav)}
+.flow p{margin:0;color:var(--muted);font-size:.95rem}
+.flow p strong{color:var(--text)}
+.timeline{list-style:none;margin:18px 0 6px;padding:0 0 0 22px;border-left:3px solid var(--line)}
+.timeline li{position:relative;padding:0 0 20px 14px}
+.timeline li::before{
+  content:"";position:absolute;left:-30px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--gold);
+}
+.timeline .year{font-weight:800;color:var(--gold);font-size:1.05rem}
+.timeline .what{font-weight:700}
+.timeline p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+dl.gloss{margin:14px 0}
+dl.gloss div{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:12px 16px;margin:0 0 10px;
+}
+dl.gloss dt{font-weight:800;color:var(--lav)}
+dl.gloss dt .en{color:var(--muted);font-weight:400;font-size:.88rem}
+dl.gloss dd{margin:4px 0 0;color:var(--muted)}
+dl.gloss dd strong{color:var(--text)}
+.rules{counter-reset:rule;list-style:none;margin:16px 0;padding:0}
+.rules li{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 18px 14px 62px;margin:0 0 12px;
+}
+.rules li::before{
+  counter-increment:rule;content:counter(rule);
+  position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--gold);color:var(--gold);font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.rules .rtitle{font-weight:800;margin:0 0 2px}
+.rules p{margin:0;color:var(--muted);font-size:.95rem}
+.filterbar{margin:16px 0 4px}
+.filterbar label{display:block;font-weight:700;margin-bottom:6px;color:var(--lav)}
+.filterbar input{
+  width:100%;max-width:460px;min-height:44px;padding:8px 12px;font-size:1rem;
+  background:var(--code-bg);color:var(--text);border:1px solid var(--line);border-radius:9px;
+}
+.filterbar input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.noresult{display:none;color:var(--gold);font-weight:700;margin:8px 0}
+.sources{margin:10px 0;padding-left:1.35em}
+.sources li{margin-bottom:7px}
+footer{
+  margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:.9rem;
+}
+@media (max-width:720px){
+  h1{font-size:1.62rem}
+  h2.sec{font-size:1.28rem}
+  nav.toc ol{columns:1}
+  .grid2{grid-template-columns:1fr}
+  .tablewrap{overflow-x:auto}
+  table{font-size:.87rem}
+  th,td{padding:8px 9px}
+  tbody th{white-space:normal}
+  .flow li{padding-left:58px}
+}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .wrap{max-width:none;padding:0}
+  a{color:#000;text-decoration:underline}
+  .backlink,nav.toc,.filterbar{display:none}
+  h1,h2.sec,h3,.role-name,.timeline .year,dl.gloss dt{color:#000}
+  .lede,.sec-intro,.note,p,dl.gloss dd,.flow p,.timeline p,.rules p{color:#222}
+  .panel,.flow li,.rules li,dl.gloss div,table{background:#fff;border-color:#999}
+  thead th{background:#eee;color:#000}
+  tbody th{color:#000}
+  code,pre{background:#f2f2f2;border-color:#bbb;color:#000}
+  td .tag{border-color:#555;color:#000}
+  .flow .step{background:#ddd;color:#000}
+  .flow li::after{color:#555}
+  .timeline{border-color:#999}
+  .timeline li::before{border-color:#555;background:#fff}
+  .rules li::before{border-color:#555;color:#000}
+  section{page-break-inside:avoid}
+}
+</style>
+<style>/* Szymon-art (GitHub) palette override */
+body{font-family:Arial,sans-serif}
+h1,h2,h3{font-family:Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.5px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #16777f;outline-offset:3px}
+::selection{background:#e6b83b;color:#17191c}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="backlink" href="index.html">← Wróć na stronę główną Szymon-art</a>
+
+<main>
+<header class="hero">
+  <p class="kicker">Komputery · Rozruch systemu</p>
+  <h1>Bootloadery i <span class="accent">bootmanagery</span></h1>
+  <p class="lede">Zanim zobaczysz pulpit, komputer musi przejść małą sztafetę: ktoś pokazuje listę systemów, ktoś inny ładuje wybrany system do pamięci. Ci „ktosie” to <strong>bootmanager</strong> i <strong>bootloader</strong> — pojęcia często mylone, a różnica między nimi jest prosta i bardzo praktyczna. Poniżej: różnice, cała ewolucja od DOS-a do UEFI oraz zasady, dzięki którym aktualizacja Windowsa nie rozwali Ci rozruchu.</p>
+</header>
+
+<nav class="toc">
+  <h2>Na tej stronie</h2>
+  <ol>
+    <li><a href="#roznica">Dyżurny ruchu i maszynista — sedno różnicy</a></li>
+    <li><a href="#tabela-roznic">Tabela różnic</a></li>
+    <li><a href="#etapy">Etapy startu komputera krok po kroku</a></li>
+    <li><a href="#dos">Era DOS-a: CONFIG.SYS, F8 i BootGUI</a></li>
+    <li><a href="#mbr">Era MBR: LILO i GRUB</a></li>
+    <li><a href="#windows">Windows: NTLDR, a potem Boot Manager i BCD</a></li>
+    <li><a href="#xosl">XOSL — graficzny król bootmanagerów</a></li>
+    <li><a href="#mac">Świat Maca: Boot Camp, Clover, OpenCore, rEFInd</a></li>
+    <li><a href="#uefi">Era UEFI: systemd-boot, Secure Boot, chainloading</a></li>
+    <li><a href="#os-czasu">Oś czasu</a></li>
+    <li><a href="#katalog">Katalog znanych rozwiązań</a></li>
+    <li><a href="#u-szymona">Układ na dwóch komputerach — praktyka</a></li>
+    <li><a href="#bezpieczenstwo">Zasady bezpieczeństwa rozruchu</a></li>
+    <li><a href="#slowniczek">Słowniczek</a></li>
+    <li><a href="#zrodla">Źródła i dokumentacje</a></li>
+  </ol>
+</nav>
+
+<section id="roznica">
+  <h2 class="sec"><span class="no">1.</span>Dyżurny ruchu i maszynista — sedno różnicy</h2>
+  <p class="sec-intro">Najprościej wytłumaczyć to na kolei. Na stacji stoi kilka pociągów (systemów operacyjnych). Ktoś musi zdecydować, który pociąg odjedzie, a ktoś inny musi ten pociąg faktycznie ruszyć z miejsca.</p>
+
+  <div class="grid2">
+    <div class="panel gold">
+      <p class="role-name manager">Bootmanager</p>
+      <p class="role-sub">dyżurny ruchu na stacji</p>
+      <p>Pokazuje <strong>menu wyboru</strong>: jakie systemy są dostępne, czeka kilka sekund na decyzję (albo brak decyzji) i wskazuje, który ma wystartować. Sam systemu <strong>nie ładuje</strong> — przekazuje sterowanie dalej.</p>
+      <ul class="tight">
+        <li>skanuje dyski i partycje w poszukiwaniu systemów,</li>
+        <li>wyświetla listę, odlicza czas, pamięta domyślny wybór,</li>
+        <li>czasem chroni menu hasłem albo ukrywa partycje,</li>
+        <li>przykłady: <strong>rEFInd</strong>, <strong>XOSL</strong>, menu <strong>GRUB-a</strong>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <p class="role-name loader">Bootloader</p>
+      <p class="role-sub">maszynista wybranego pociągu</p>
+      <p>Ładuje <strong>jądro konkretnego systemu</strong> (kernel) do pamięci RAM, dokłada mu potrzebne pliki startowe i oddaje mu sterowanie. Bez niego wybrany system nie ruszy nawet o milimetr.</p>
+      <ul class="tight">
+        <li>wie, gdzie leży kernel i jak go wczytać,</li>
+        <li>przekazuje systemowi parametry startowe,</li>
+        <li>często „przygotowuje grunt” — sterowniki, poprawki, emulacje,</li>
+        <li>przykłady: <strong>boot.efi</strong> macOS, <strong>winload.exe</strong> Windowsa, jądrowa część <strong>GRUB-a</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Dlaczego te pojęcia się mieszają?</h3>
+    <p>Bo wiele programów robi <strong>jedno i drugie</strong>. GRUB pokazuje menu (manager), a potem sam ładuje Linuksa (loader). OpenCore wyświetla listę systemów, ale jego prawdziwa robota to przygotowanie maszyny pod macOS. Z kolei czysty bootmanager, jak rEFInd, niczego nie ładuje samodzielnie — po wyborze pozycji po prostu uruchamia cudzy bootloader. Dlatego w praktyce mówi się o nich łącznie, ale przy awarii rozruchu warto wiedzieć, <strong>który element sztafety padł</strong>: czy nie widać menu, czy menu jest, ale system nie wstaje.</p>
+  </div>
+</section>
+
+<section id="tabela-roznic">
+  <h2 class="sec"><span class="no">2.</span>Tabela różnic</h2>
+  <div class="tablewrap">
+  <table>
+    <caption>Bootmanager kontra bootloader — porównanie wprost.</caption>
+    <thead>
+      <tr><th scope="col">Cecha</th><th scope="col">Bootmanager</th><th scope="col">Bootloader</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Główne zadanie</th><td>wybór, który system uruchomić</td><td>załadowanie wybranego systemu</td></tr>
+      <tr><th scope="row">Co widzi użytkownik</th><td>menu z listą systemów i odliczaniem</td><td>najczęściej nic — działa w tle, po wyborze</td></tr>
+      <tr><th scope="row">Czy zna się na systemie</th><td>nie musi; wystarczy, że znajdzie cudzy program startowy</td><td>tak; wie, gdzie leży kernel i jak go uruchomić</td></tr>
+      <tr><th scope="row">Czy działa bez tego drugiego</th><td>nie — po wyborze i tak musi komuś przekazać sterowanie</td><td>tak — firmware może uruchomić go bezpośrednio, bez menu</td></tr>
+      <tr><th scope="row">Typowa awaria</th><td>brak menu, zła kolejność startu, zniknięty wpis</td><td>menu jest, ale system zawiesza się przy starcie</td></tr>
+      <tr><th scope="row">Przykłady</th><td>rEFInd, XOSL, Boot Camp (przełącznik systemów)</td><td>boot.efi, winload.efi, LILO, systemd-boot w roli loadera</td></tr>
+      <tr><th scope="row">Przykłady „dwa w jednym”</th><td colspan="2">GRUB/GRUB2, OpenCore, Clover, Windows Boot Manager — pokazują menu i same ładują „swój” system</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="etapy">
+  <h2 class="sec"><span class="no">3.</span>Etapy startu komputera krok po kroku</h2>
+  <p class="sec-intro">Niezależnie od epoki sztafeta wygląda podobnie. Zmieniają się tylko zawodnicy: BIOS zastąpiło UEFI, a sektor MBR — partycję EFI.</p>
+
+  <ol class="flow">
+    <li>
+      <span class="step">1</span>
+      <p class="fname">Firmware: <span>BIOS albo UEFI</span></p>
+      <p>Po włączeniu zasilania budzi się oprogramowanie płyty głównej. Testuje sprzęt (POST), szuka urządzenia startowego według zapisanej kolejności i uruchamia z niego pierwszy program. W starym świecie był to kod z <strong>MBR</strong>, w nowym — plik <strong>.efi</strong> z partycji ESP.</p>
+    </li>
+    <li>
+      <span class="step">2</span>
+      <p class="fname">Pierwszy program: <span>MBR/VBR albo aplikacja EFI</span></p>
+      <p>W trybie BIOS kod z głównego sektora dysku (MBR) patrzy, która partycja jest oznaczona jako <strong>aktywna</strong>, i ładuje jej sektor startowy (VBR). W trybie UEFI firmware samo czyta system plików FAT32 na partycji <strong>ESP</strong> i uruchamia wskazany program, np. <code>\EFI\BOOT\BOOTX64.EFI</code>.</p>
+    </li>
+    <li>
+      <span class="step">3</span>
+      <p class="fname">Bootmanager: <span>menu wyboru</span></p>
+      <p>Jeśli na maszynie mieszka więcej niż jeden system, tu pojawia się dyżurny ruchu: <strong>rEFInd, GRUB, OpenCore albo Windows Boot Manager</strong> pokazują listę i czekają na wybór. Gdy jest tylko jeden system, etap trwa ułamek sekundy i go nie zauważysz.</p>
+    </li>
+    <li>
+      <span class="step">4</span>
+      <p class="fname">Bootloader: <span>ładowanie jądra</span></p>
+      <p>Maszynista bierze się do pracy: wczytuje <strong>kernel</strong> systemu do pamięci, dokłada sterowniki i pliki niezbędne w pierwszych sekundach (np. ramdysk w Linuksie, kexty w macOS przez OpenCore) i przekazuje mu parametry startowe.</p>
+    </li>
+    <li>
+      <span class="step">5</span>
+      <p class="fname">Kernel i system: <span>przejęcie sterowania</span></p>
+      <p>Jądro inicjuje sprzęt, montuje dysk systemowy i uruchamia resztę systemu — usługi, sterowniki, aż po ekran logowania i pulpit. Od tej chwili bootmanager i bootloader mogą już iść na kawę: do następnego restartu nie są potrzebne.</p>
+    </li>
+  </ol>
+  <p class="note">Warto zapamiętać: <strong class="hl">łańcuch startowy jest tak mocny, jak jego najsłabsze ogniwo</strong>. Uszkodzony MBR, skasowana partycja EFI albo przestawiona kolejność w firmware wystarczą, by sprawny system w ogóle się nie odezwał.</p>
+</section>
+
+<section id="dos">
+  <h2 class="sec"><span class="no">4.</span>Era DOS-a: CONFIG.SYS, F8 i BootGUI</h2>
+  <p class="sec-intro">W czasach DOS-a nie było żadnego menu graficznego. „Bootmanagerem” był sam użytkownik, dwa pliki tekstowe i klawisz F8 wciskany w odpowiednim momencie.</p>
+
+  <h3>CONFIG.SYS i AUTOEXEC.BAT — konfiguracja zamiast menu</h3>
+  <p>Po załadowaniu DOS czytał najpierw <code>CONFIG.SYS</code> — sterowniki (np. obsługa CD-ROM-u, pamięci rozszerzonej), liczbę plików, bufory. Potem wykonywał <code>AUTOEXEC.BAT</code> — polecenia startowe, ścieżki, tryb klawiatury. Kto chciał mieć wybór konfiguracji, od DOS 6.0 mógł zbudować w <code>CONFIG.SYS</code> własne menu:</p>
+  <pre><code><span class="cm">; fragment CONFIG.SYS z menu startowym</span>
+[menu]
+menuitem=DOS,Czysty DOS
+menuitem=WIN,Windows 98
+menudefault=WIN,10
+
+[common]
+DEVICE=C:\DOS\HIMEM.SYS
+
+[DOS]
+
+[WIN]</code></pre>
+  <p>W <code>AUTOEXEC.BAT</code> decyzja była odczytywana ze zmiennej <code>%CONFIG%</code> i program skakał do odpowiedniej sekcji. Proste, tekstowe — ale to był prawdziwy, działający wybór sposobu startu.</p>
+
+  <h3>MSDOS.SYS i przełącznik BootGUI</h3>
+  <p>Windows 95 i 98 stały na DOS-ie 7.x, a głównym przełącznikiem „DOS czy Windows” był ukryty plik <code>MSDOS.SYS</code>, w sekcji <code>[Options]</code>:</p>
+  <pre><code>[Options]
+BootGUI=1   <span class="cm">; startuj od razu do graficznego Windows</span>
+BootGUI=0   <span class="cm">; zatrzymaj się na znaku zachęty DOS-a</span></code></pre>
+  <p>Przy <code>BootGUI=0</code> komputer kończył na klasycznym <code>C:\&gt;</code>, a Windows uruchamiało się ręcznie poleceniem <code>WIN</code>. Wielu weteranów trzymało tak maszynę latami — DOS pod ręką, Windows na zawołanie.</p>
+
+  <h3>Klawisz F8 — menu awaryjne epoki</h3>
+  <p>Wciśnięcie <strong>F8</strong> w odpowiedniej chwili startu otwierało menu: tryb normalny, tryb awaryjny, sam wiersz poleceń, potwierdzanie każdego kroku <code>CONFIG.SYS</code> z osobna, a jeśli na dysku zachował się starszy DOS — także pozycję <strong>„Poprzednia wersja systemu MS-DOS”</strong>. To był protoplasta dzisiejszych menu odzyskiwania.</p>
+</section>
+
+<section id="mbr">
+  <h2 class="sec"><span class="no">5.</span>Era MBR: LILO i GRUB</h2>
+  <p class="sec-intro">Wielosystemowość na dobre zaczęła się z Linuksem. Nagle na jednym dysku miały mieszkać Windows i Linux, a ktoś musiał pilnować porządku w sektorze startowym.</p>
+
+  <h3>MBR i aktywna partycja</h3>
+  <p><strong>MBR</strong> (Master Boot Record) to pierwszy sektor dysku — zaledwie 512 bajtów, w których mieścił się malutki program startowy i tablica partycji. BIOS ładował ten program, a on szukał partycji oznaczonej flagą <strong>aktywna</strong> i przekazywał jej sterowanie. 512 bajtów to mało, więc programy startowe szybko wyrosły z MBR i zaczęły dokładać resztę siebie w kolejnych sektorach albo na partycji.</p>
+
+  <h3>LILO — asceta z lat 90.</h3>
+  <p><strong>LILO</strong> (Linux Loader) pokazywał proste, tekstowe menu i ładował Linuksa albo — przez łańcuchowe przekazanie sterowania — Windowsa. Miał jedną słynną wadę: mapę sektorów kernela zapisywał na sztywno, więc po każdej zmianie jądra trzeba było pamiętać o ponownym uruchomieniu polecenia <code>lilo</code>. Zapomniałeś? Komputer wstawał… do połowy.</p>
+
+  <h3>GRUB i GRUB2 — standard na lata</h3>
+  <p><strong>GRUB</strong> (Grand Unified Bootloader) usunął tę wadę: sam czytał systemy plików, więc kernel znajdował po nazwie, a nie po sektorach. Dawał edytowalne menu, wiersz poleceń awaryjny i obsługę wielu systemów. Jego następca, <strong>GRUB2</strong>, do dziś jest domyślnym duetem manager+loader większości dystrybucji Linuksa: konfigurację generuje się skryptami (<code>grub.cfg</code>), a wpisy innych systemów wykrywa os-prober. Potężny, choć przy samym macOS i Windowsie dokłada warstwę, która zwykle nie jest potrzebna.</p>
+</section>
+
+<section id="windows">
+  <h2 class="sec"><span class="no">6.</span>Windows: NTLDR, a potem Boot Manager i BCD</h2>
+
+  <h3>NTLDR i boot.ini (Windows NT–XP)</h3>
+  <p>Linia Windows NT aż do XP startowała przez <strong>NTLDR</strong>. Konfigurację trzymał zwykły plik tekstowy <code>boot.ini</code> na partycji systemowej — z listą systemów, czasem oczekiwania i domyślnym wyborem. Dało się go poprawić w Notatniku, co bywało zbawienne. NTLDR ładował jądro NT (<code>ntoskrnl.exe</code>) i sterownik HAL, a przy kilku systemach pokazywał proste menu tekstowe.</p>
+
+  <h3>Windows Boot Manager i magazyn BCD (Vista i nowsze)</h3>
+  <p>Od Visty Microsoft wymienił mechanizm na <strong>Windows Boot Manager</strong> (<code>bootmgfw.efi</code> w świecie UEFI), a konfigurację przeniósł z pliku tekstowego do binarnego magazynu <strong>BCD</strong> (Boot Configuration Data). Sam manager pokazuje menu, a właściwe ładowanie systemu robi <strong>winload.exe / winload.efi</strong>. Edycja odbywa się narzędziem <code>bcdedit</code> albo programami graficznymi — wygodniej niż w Notatniku się nie da, za to trudniej coś „naprawić ręcznie” z zewnątrz.</p>
+  <div class="panel">
+    <h3>Charakterystyczna cecha Windows Boot Managera</h3>
+    <p>Jest świetny… dla Windowsa. Po większych aktualizacjach system lubi uznać się za najważniejszy i <strong>przestawić kolejność startu w UEFI na siebie</strong>, spychając rEFInd czy OpenCore na drugie miejsce. Sam rozruch zwykle da się wtedy uratować z menu startowego firmware (zwykle klawisz F12/F8 albo Option na Macu), a kolejność przywrócić w ustawieniach UEFI.</p>
+  </div>
+</section>
+
+<section id="xosl">
+  <h2 class="sec"><span class="no">7.</span>XOSL — graficzny król bootmanagerów</h2>
+  <p class="sec-intro">Skoro pytasz, czy pamiętam XOSL — pamiętam. I zasługuje tu na osobny rozdział, bo wyprzedził epokę o lata.</p>
+  <div class="panel gold">
+    <h3>eXtended Operating System Loader (przełom lat 90. i 2000)</h3>
+    <p>Gdy konkurencja pokazywała czarny ekran i kilka linijek tekstu, <strong>XOSL</strong> autorstwa Geurta Vos'a witał użytkownika <strong>graficznym menu z obsługą myszki</strong>. Jak na przełom wieków, lista możliwości robiła wrażenie:</p>
+    <ul class="tight">
+      <li><strong>skórki i własne tła</strong> — menu dało się upiększyć zamiast znosić tryb tekstowy,</li>
+      <li><strong>hasła</strong> na poszczególne wpisy i na sam manager,</li>
+      <li><strong>ukrywanie partycji</strong> — jeden system mógł nie widzieć drugiego, co w czasach Windowsów 9x potrafiących się gryźć było na wagę złota,</li>
+      <li>własny program instalacyjny z graficznym partycjonerem (oparty na Ranish Partition Managerze),</li>
+      <li>obsługa wielu dysków i startu z partycji, których BIOS sam by nie ruszył.</li>
+    </ul>
+    <p>XOSL był czystym bootmanagerem: niczego nie ładował sam, tylko elegancko przekazywał sterowanie bootloaderom systemów. Duchowy przodek rEFInd — tyle że z czasów ręcznego pilnowania MBR i modlitwy, żeby instalator Windowsa nie zrobił „porządku” po swojemu. Projekt odżył po latach jako XOSL2 na licencji open source.</p>
+  </div>
+</section>
+
+<section id="mac">
+  <h2 class="sec"><span class="no">8.</span>Świat Maca: Boot Camp, Clover, OpenCore, rEFInd</h2>
+  <p class="sec-intro">Maki z procesorami Intela otworzyły furtkę do wielosystemowości, a społeczność Hackintosha zamieniła ją w autostradę.</p>
+
+  <h3>Boot Camp i klawisz Option</h3>
+  <p>Apple'owski <strong>Boot Camp</strong> pozwalał zainstalować Windows obok macOS na Macach z Intelem. Wyboru systemu dokonywało się, trzymając klawisz <strong>Option (Alt)</strong> przy starcie — firmware Maca pokazywało wtedy własne, minimalistyczne menu dysków startowych. Żadnego osobnego managera: rolę dyżurnego pełniło samo firmware.</p>
+
+  <h3>Chameleon i Clover — era Hackintosha</h3>
+  <p>Żeby macOS zechciał wstać na zwykłym pececie, bootloader musiał udawać przed nim prawdziwego Maca. Robił to najpierw <strong>Chameleon</strong>, a po nim <strong>Clover</strong> — graficzny, konfigurowalny przez <code>config.plist</code>, z wstrzykiwaniem poprawek (kextów) i emulacją tego, czego pecet nie miał. Clover obsługiwał i starszy tryb BIOS, i UEFI, i przez lata był twarzą Hackintosha.</p>
+
+  <h3>OpenCore — obecny standard</h3>
+  <p><strong>OpenCore</strong> przejął pałeczkę po Cloverze i robi wszystko o poziom staranniej: dokładniejsza emulacja firmware Maca, wstrzykiwanie kextów i poprawek ACPI, obsługa FileVault i Secure Boot Model, a przy tym nacisk na bezpieczeństwo i zgodność z prawdziwym rozruchem Apple. To <strong>manager i loader w jednym</strong>, ale jego sednem nie jest menu, tylko przygotowanie maszyny tak, żeby macOS czuł się jak u siebie. Na starszych, oficjalnie porzuconych Macach to samo robi <strong>OCLP</strong> (OpenCore Legacy Patcher) — dokłada OpenCore i łatki, dzięki którym nowszy macOS działa na sprzęcie spoza listy wsparcia.</p>
+
+  <h3>rEFIt → rEFInd — dyżurny z prawdziwego zdarzenia</h3>
+  <p><strong>rEFIt</strong> był wczesnym graficznym menu startowym dla Maców z EFI. Gdy jego rozwój stanął, Roderick W. Smith rozwinął projekt jako <strong>rEFInd</strong> — i to jest dziś wzór czystego bootmanagera: skanuje wszystkie dyski i partycje EFI, sam znajduje dostępne bootloadery (macOS, Windows, Linux), pokazuje je w czytelnym menu i przekazuje im sterowanie. Niczego nie emuluje i niczego nie ładuje sam — jest dyżurnym ruchu, nie maszynistą. Dlatego tak dobrze współpracuje z OpenCore: rEFInd wybiera, OpenCore robi resztę.</p>
+</section>
+
+<section id="uefi">
+  <h2 class="sec"><span class="no">9.</span>Era UEFI: systemd-boot, Secure Boot, chainloading</h2>
+
+  <h3>UEFI i partycja ESP</h3>
+  <p>UEFI zastąpiło BIOS i zmieniło zasady gry: firmware samo rozumie system plików FAT32, więc programy startowe to zwykłe pliki <code>.efi</code> na wydzielonej partycji <strong>ESP</strong> (EFI System Partition), a ich listę i kolejność trzymają zmienne NVRAM płyty głównej. Koniec z 512-bajtowymi sztuczkami w MBR — ale też nowa pokusa: każdy system chce mieć własny wpis i własne zdanie o kolejności.</p>
+
+  <h3>systemd-boot — minimalizm po linuksowemu</h3>
+  <p><strong>systemd-boot</strong> (dawniej gummiboot) to najprostszy manager ery UEFI: pokazuje listę plików konfiguracyjnych z katalogu na ESP i uruchamia wskazaną aplikację EFI. Bez własnego ładowania jąder „po swojemu” — jądro Linuksa z wbudowanym stubem EFI startuje samo. Ulubieniec dystrybucji takich jak Arch tam, gdzie GRUB2 byłby armatą na muchę.</p>
+
+  <h3>Secure Boot i shim</h3>
+  <p><strong>Secure Boot</strong> to strażnik w firmware: UEFI uruchomi tylko te programy startowe, które mają zaufany podpis cyfrowy. Windows i macOS (przez OpenCore z odpowiednim modelem) przechodzą gładko, ale świat open source potrzebował furtki — jest nią <strong>shim</strong>: mały, podpisany przez Microsoft program, który po zweryfikowaniu własnymi kluczami (MOK) uruchamia już właściwy bootloader, np. GRUB-a. Dzięki shimowi Linux z Secure Boot w ogóle się dogaduje.</p>
+
+  <h3>Chainloading — przekazywanie pałeczki</h3>
+  <p><strong>Chainloading</strong> to najstarsza sztuczka w książce: jeden program startowy nie ładuje systemu, tylko uruchamia <em>inny</em> program startowy i znika. Tak LILO i GRUB startowały Windowsa (ładując jego sektor startowy), tak rEFInd uruchamia OpenCore, a OpenCore — gdy trzeba — windowsowy <code>bootmgfw.efi</code>. Cały współczesny wielosystemowy rozruch to w gruncie rzeczy elegancki chainloading.</p>
+</section>
+
+<section id="os-czasu">
+  <h2 class="sec"><span class="no">10.</span>Oś czasu — ewolucja w pigułce</h2>
+  <ol class="timeline">
+    <li>
+      <span class="year">1981</span> · <span class="what">BIOS i sektor startowy</span>
+      <p>Pierwszy IBM PC: BIOS ładuje pierwszy sektor dyskietki lub dysku i przekazuje mu sterowanie. Ten model — firmware plus malutki program startowy — przetrwa w świecie PC ponad 30 lat.</p>
+    </li>
+    <li>
+      <span class="year">1993</span> · <span class="what">NTLDR w Windows NT</span>
+      <p>Windows NT 3.1 przynosi NTLDR i plik <code>boot.ini</code>: pierwsze „poważne” menu startowe w świecie Windows, z wyborem systemów i czasu oczekiwania.</p>
+    </li>
+    <li>
+      <span class="year">lata 90.</span> · <span class="what">LILO, a potem GRUB</span>
+      <p>Linux na pecetach wymusza wielosystemowość. LILO pokazuje, że da się wybierać system z menu; GRUB (połowa lat 90.) dokłada czytanie systemów plików i edytowalne menu, a GRUB2 staje się standardem dystrybucji na lata.</p>
+    </li>
+    <li>
+      <span class="year">1995–1998</span> · <span class="what">DOS pod Windows 9x</span>
+      <p>Windows 95 i 98 startują z DOS-a 7.x. Przełącznik <code>BootGUI</code> w <code>MSDOS.SYS</code> i menu pod F8 to codzienność każdego, kto chciał mieć DOS i Windows „na jednym rozruchu”.</p>
+    </li>
+    <li>
+      <span class="year">przełom wieków</span> · <span class="what">XOSL</span>
+      <p>Graficzny bootmanager z myszką, skórkami, hasłami i ukrywaniem partycji pokazuje, że menu startowe może wyglądać jak program, a nie jak komunikat błędu.</p>
+    </li>
+    <li>
+      <span class="year">2006</span> · <span class="what">Boot Camp i rEFIt</span>
+      <p>Maki przechodzą na procesory Intel. Apple daje Boot Camp do instalacji Windows, a społeczność — rEFIt, graficzne menu EFI. W tym samym czasie Windows Vista zamienia NTLDR na Boot Managera z magazynem BCD.</p>
+    </li>
+    <li>
+      <span class="year">ok. 2010–2012</span> · <span class="what">UEFI wchodzi do mainstreamu, rodzi się rEFInd</span>
+      <p>Nowe płyty główne startują już przez UEFI i partycję ESP. rEFInd przejmuje schedę po rEFIt i staje się uniwersalnym menu dla Maców i pecetów. Windows 8 upowszechnia Secure Boot, a w świecie Linuksa pojawia się lekki gummiboot — późniejszy systemd-boot.</p>
+    </li>
+    <li>
+      <span class="year">lata 2010.</span> · <span class="what">Era Hackintosha: Clover, potem OpenCore</span>
+      <p>Chameleon i Clover uczą pecety udawać Maki. Pod koniec dekady OpenCore porządkuje temat: bezpieczniej, dokładniej i bliżej prawdziwego rozruchu Apple. Na jego bazie OCLP przywraca do życia starsze Maki.</p>
+    </li>
+    <li>
+      <span class="year">dziś</span> · <span class="what">Porządek zamiast wojny o sektor startowy</span>
+      <p>Współczesny układ to zwykle: firmware UEFI → jeden czytelny bootmanager (np. rEFInd) → natywne bootloadery systemów, najlepiej każdy system na własnym dysku z własną partycją EFI. Mniej magii w sektorach, więcej plików, które da się skopiować i przywrócić.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="katalog">
+  <h2 class="sec"><span class="no">11.</span>Katalog znanych rozwiązań</h2>
+  <p class="sec-intro">Najważniejsi zawodnicy w jednym miejscu. Kolumna „typ” rozstrzyga odwieczne pytanie: manager, loader, czy dwa w jednym.</p>
+
+  <div class="filterbar">
+    <label for="filtr">Filtruj tabelę (np. „UEFI”, „loader”, „Mac”)</label>
+    <input type="search" id="filtr" name="filtr" placeholder="Wpisz fragment nazwy, epoki albo środowiska…">
+  </div>
+  <p class="noresult" id="brak-wynikow">Nic nie pasuje do tego filtra — spróbuj krótszego hasła.</p>
+
+  <div class="tablewrap">
+  <table id="tabela-rozwiazan">
+    <caption>Znane bootmanagery i bootloadery — typ, epoka i środowisko.</caption>
+    <thead>
+      <tr><th scope="col">Nazwa</th><th scope="col">Typ</th><th scope="col">Epoka</th><th scope="col">Środowisko</th><th scope="col">Uwagi</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Menu CONFIG.SYS / F8</th><td><span class="tag">manager</span></td><td>lata 90.</td><td>DOS, Windows 9x</td><td>wybór konfiguracji i trybu startu wbudowany w sam DOS</td></tr>
+      <tr><th scope="row">LILO</th><td><span class="tag lav">loader</span></td><td>lata 90.</td><td>Linux, BIOS/MBR</td><td>ascetyczny; po zmianie kernela wymagał ponownego zapisu mapy sektorów</td></tr>
+      <tr><th scope="row">GRUB / GRUB2</th><td><span class="tag both">manager + loader</span></td><td>od połowy lat 90. do dziś</td><td>Linux, BIOS i UEFI</td><td>standard dystrybucji Linuksa; menu, wiersz poleceń, chainloading</td></tr>
+      <tr><th scope="row">NTLDR + boot.ini</th><td><span class="tag both">manager + loader</span></td><td>1993–2006</td><td>Windows NT–XP</td><td>konfiguracja w zwykłym pliku tekstowym, edytowalna w Notatniku</td></tr>
+      <tr><th scope="row">XOSL</th><td><span class="tag">manager</span></td><td>przełom wieków</td><td>PC, BIOS/MBR</td><td>grafika, myszka, skórki, hasła, ukrywanie partycji</td></tr>
+      <tr><th scope="row">Windows Boot Manager + BCD</th><td><span class="tag both">manager + loader</span></td><td>od 2006 (Vista)</td><td>Windows, BIOS i UEFI</td><td>konfiguracja w magazynie BCD; ładowaniem zajmuje się winload</td></tr>
+      <tr><th scope="row">Boot Camp (menu Option)</th><td><span class="tag">manager</span></td><td>od 2006</td><td>Maki z Intelem</td><td>wybór systemu z poziomu firmware Maca, bez osobnego programu</td></tr>
+      <tr><th scope="row">rEFIt</th><td><span class="tag">manager</span></td><td>druga połowa lat 2000.</td><td>Maki z EFI</td><td>pionier graficznego menu EFI; rozwój zamarł</td></tr>
+      <tr><th scope="row">Chameleon</th><td><span class="tag both">manager + loader</span></td><td>koniec lat 2000.</td><td>Hackintosh, BIOS</td><td>jeden z pierwszych bootloaderów macOS na pecety</td></tr>
+      <tr><th scope="row">Clover</th><td><span class="tag both">manager + loader</span></td><td>lata 2010.</td><td>Hackintosh, BIOS i UEFI</td><td>graficzny, config.plist, wstrzykiwanie kextów; następca Chameleona</td></tr>
+      <tr><th scope="row">rEFInd</th><td><span class="tag">manager</span></td><td>od ok. 2012</td><td>UEFI: Mac i PC</td><td>kontynuacja rEFIt; sam wykrywa bootloadery na wszystkich dyskach</td></tr>
+      <tr><th scope="row">systemd-boot</th><td><span class="tag">manager</span></td><td>od ok. 2015</td><td>Linux, UEFI</td><td>minimalistyczny; wyrósł z projektu gummiboot</td></tr>
+      <tr><th scope="row">OpenCore</th><td><span class="tag both">manager + loader</span></td><td>od końca lat 2010.</td><td>Hackintosh, starsze Maki (OCLP)</td><td>emulacja środowiska Apple, kexty, ACPI; baza dla OCLP</td></tr>
+      <tr><th scope="row">shim</th><td><span class="tag lav">loader</span></td><td>od ery Windows 8</td><td>Linux, UEFI + Secure Boot</td><td>podpisany pośrednik, który uruchamia właściwy bootloader przy Secure Boot</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="u-szymona">
+  <h2 class="sec"><span class="no">12.</span>Układ na dwóch komputerach — praktyka</h2>
+  <p class="sec-intro">Teoria teorią, ale najłatwiej zrozumieć role managera i loadera na żywym przykładzie dwóch maszyn, na których macOS i Windows mieszkają obok siebie — każdy system na oddzielnym dysku.</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>ThinkCentre — Hackintosh i Windows 11</h3>
+      <p>Tu pierwszym zawodnikiem sztafety jest <strong>OpenCore</strong> (nakładany przez OCLP): bez niego macOS na tym sprzęcie w ogóle by nie wstał, bo to on przygotowuje maszynę „pod Maca”. Windows 11 ma własny dysk i własnego Windows Boot Managera. OpenCore pełni więc rolę i menu, i maszynisty dla macOS, a Windowsa puszcza jego własnym torem.</p>
+    </div>
+    <div class="panel">
+      <h3>iMac 2019 — Catalina, Sequoia i Windows 11 WinToGo</h3>
+      <p>Tu dyżurnym ruchu jest <strong>rEFInd</strong>. Fusion Drive został rozdzielony: na wewnętrznym SSD mieszkają macOS Catalina i rEFInd, a wewnętrzny HDD służy na dane. Sequoia i Windows 11 WinToGo mają natomiast po osobnym, zewnętrznym SSD. Sam rEFInd niczego nie ładuje; wybrany system startuje już własnym bootloaderem Apple lub Microsoftu. Po aktualizacji Sequoia rEFInd potrafi jednak zniknąć z kolejki startowej i iMac uruchamia wtedy Sequoia bezpośrednio — Catalina na wewnętrznym SSD robi w takiej sytuacji za system ratunkowy, z którego można postawić rEFInd od nowa.</p>
+    </div>
+  </div>
+
+  <div class="panel gold">
+    <h3>Dlaczego osobne dyski to połowa sukcesu</h3>
+    <p>Każdy system na <strong>własnym dysku z własną partycją EFI</strong> oznacza, że instalator ani aktualizacja jednego systemu nie ma fizycznego dostępu do plików startowych drugiego. Gdyby wszystko mieszkało na jednym dysku i jednej partycji ESP, wystarczyłby jeden nieuważny instalator, żeby menu startowe zamieniło się w zagadkę. Przy osobnych dyskach najgorszy scenariusz to zwykle tylko przestawiona kolejność startu w firmware — a to naprawia się w minutę.</p>
+  </div>
+</section>
+
+<section id="bezpieczenstwo">
+  <h2 class="sec"><span class="no">13.</span>Zasady bezpieczeństwa rozruchu</h2>
+  <ol class="rules">
+    <li>
+      <p class="rtitle">Rób kopię partycji EFI i konfiguracji</p>
+      <p>Zawartość partycji ESP to garść małych plików. Skopiuj ją (wraz z <code>config.plist</code> OpenCore) na pendrive albo do chmury, zanim cokolwiek zmienisz. Przywrócenie kopii to najszybsza „naprawa” rozruchu, jaka istnieje.</p>
+    </li>
+    <li>
+      <p class="rtitle">Jeden manager na czele sztafety</p>
+      <p>Nie mieszaj wpisów bez potrzeby: niech jeden program (rEFInd albo OpenCore) będzie głównym menu, a reszta niech robi swoje za nim. Dwa managery walczące o pierwszeństwo to proszenie się o chaos po pierwszej aktualizacji.</p>
+    </li>
+    <li>
+      <p class="rtitle">Uważaj na aktualizacje Windows</p>
+      <p>Duże aktualizacje Windows potrafią przepisać wpis startowy i ustawić Windows Boot Managera jako pierwszy w UEFI. Objaw: komputer „sam” zaczyna startować do Windowsa. Lek: menu startowe firmware i przywrócenie kolejności — systemy na dyskach są całe.</p>
+    </li>
+    <li>
+      <p class="rtitle">Znaj awaryjny wybór dysku w firmware</p>
+      <p>Każda płyta ma klawisz jednorazowego menu startowego (zwykle F12, F8 lub Esc; na Macu — Option przy starcie). To Twoja droga ewakuacyjna: nawet przy rozwalonym managerze wybierzesz konkretny dysk i uruchomisz system, żeby naprawić resztę.</p>
+    </li>
+    <li>
+      <p class="rtitle">Zmieniaj jedną rzecz naraz</p>
+      <p>Po każdej zmianie w konfiguracji rozruchu — restart i sprawdzenie, czy wszystkie systemy wstają. Pięć zmian naraz oznacza, że przy awarii nie wiesz, która z nich była tą jedną za dużo.</p>
+    </li>
+    <li>
+      <p class="rtitle">Trzymaj awaryjny nośnik pod ręką</p>
+      <p>Pendrive z instalatorem macOS, nośnik instalacyjny Windows i kopia EFI na osobnym miejscu. Rozruch psuje się zawsze w niedzielę wieczorem — bądź na to gotowy w sobotę.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="slowniczek">
+  <h2 class="sec"><span class="no">14.</span>Słowniczek</h2>
+  <dl class="gloss">
+    <div>
+      <dt>MBR <span class="en">(Master Boot Record)</span></dt>
+      <dd>Pierwszy sektor dysku w erze BIOS: mały program startowy plus tablica partycji. Wskazywał partycję <strong>aktywną</strong> i przekazywał jej sterowanie.</dd>
+    </div>
+    <div>
+      <dt>VBR <span class="en">(Volume Boot Record)</span></dt>
+      <dd>Sektor startowy konkretnej partycji — drugie ogniwo sztafety po MBR, ładujące już właściwy bootloader systemu.</dd>
+    </div>
+    <div>
+      <dt>ESP <span class="en">(EFI System Partition)</span></dt>
+      <dd>Wydzielona partycja FAT32 w świecie UEFI, na której mieszkają programy startowe <strong>.efi</strong> wszystkich systemów. Jej kopia to obowiązkowa pozycja w zestawie awaryjnym.</dd>
+    </div>
+    <div>
+      <dt>NVRAM</dt>
+      <dd>Pamięć nieulotna płyty głównej, w której UEFI trzyma m.in. listę wpisów startowych i ich kolejność. To tę listę lubią przestawiać aktualizacje Windows.</dd>
+    </div>
+    <div>
+      <dt>Kernel (jądro systemu)</dt>
+      <dd>Serce systemu operacyjnego. Bootloader ładuje je do pamięci i oddaje mu sterowanie — od tego momentu system „żyje” już sam.</dd>
+    </div>
+    <div>
+      <dt>Chainloading</dt>
+      <dd>Przekazanie sterowania innemu programowi startowemu zamiast ładowania systemu. Podstawa współpracy managerów z loaderami.</dd>
+    </div>
+    <div>
+      <dt>BCD <span class="en">(Boot Configuration Data)</span></dt>
+      <dd>Magazyn konfiguracji rozruchu Windows od Visty wzwyż — następca tekstowego <code>boot.ini</code>, edytowany narzędziem <code>bcdedit</code>.</dd>
+    </div>
+    <div>
+      <dt>Secure Boot</dt>
+      <dd>Mechanizm UEFI dopuszczający do startu tylko programy z zaufanym podpisem cyfrowym. W świecie Linuksa pomaga mu podpisany pośrednik <strong>shim</strong>.</dd>
+    </div>
+    <div>
+      <dt>Kext <span class="en">(kernel extension)</span></dt>
+      <dd>Rozszerzenie jądra macOS — odpowiednik sterownika. OpenCore i Clover potrafią wstrzykiwać kexty podczas rozruchu, zanim system wstanie na dobre.</dd>
+    </div>
+    <div>
+      <dt>OCLP <span class="en">(OpenCore Legacy Patcher)</span></dt>
+      <dd>Narzędzie, które przy pomocy OpenCore instaluje nowsze wersje macOS na Macach spoza oficjalnej listy wsparcia Apple.</dd>
+    </div>
+    <div>
+      <dt>WinToGo <span class="en">(Windows To Go)</span></dt>
+      <dd>Windows zainstalowany na dysku zewnętrznym, startujący z niego na różnych komputerach — tak działa Windows 11 na iMacu opisanym wyżej.</dd>
+    </div>
+  </dl>
+</section>
+
+<section id="zrodla">
+  <h2 class="sec"><span class="no">15.</span>Źródła i dokumentacje</h2>
+  <p class="sec-intro">Do pogłębienia tematu — strony projektów i oficjalne dokumentacje:</p>
+  <ul class="sources">
+    <li><a href="https://www.rodsbooks.com/refind/">rEFInd — strona projektu Rodericka W. Smitha</a> (dokumentacja, historia po rEFIt, konfiguracja)</li>
+    <li><a href="https://dortania.github.io/OpenCore-Install-Guide/">Dortania — OpenCore Install Guide</a> (jak działa OpenCore i co robi przed startem macOS)</li>
+    <li><a href="https://dortania.github.io/OpenCore-Legacy-Patcher/">Dortania — OpenCore Legacy Patcher</a> (OCLP dla starszych Maców)</li>
+    <li><a href="https://www.gnu.org/software/grub/manual/grub/">GNU GRUB Manual</a> (oficjalna dokumentacja GRUB2)</li>
+    <li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-boot.html">systemd-boot — dokumentacja systemd</a> (strona manuala)</li>
+    <li><a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcd-system-store-settings-for-uefi">Microsoft Learn — BCD i ustawienia startowe UEFI</a></li>
+    <li><a href="https://support.apple.com/boot-camp">Apple — Boot Camp</a> (instalacja Windows na Macach z procesorem Intel)</li>
+  </ul>
+</section>
+
+</main>
+<footer>
+  <p>Szymon-art · dział Komputery. Wróć na <a href="index.html">stronę główną</a>.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('filtr');
+  var table = document.getElementById('tabela-rozwiazan');
+  var empty = document.getElementById('brak-wynikow');
+  if (!input || !table) { return; }
+  var rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+  input.addEventListener('input', function () {
+    var q = input.value.toLowerCase().trim();
+    var visible = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var show = q === '' || rows[i].textContent.toLowerCase().indexOf(q) !== -1;
+      rows[i].style.display = show ? '' : 'none';
+      if (show) { visible++; }
+    }
+    if (empty) { empty.style.display = visible === 0 ? 'block' : 'none'; }
+  });
+})();
+</script>
+</body>
+</html>

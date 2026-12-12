@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Pełna ściąga ze skrótów klawiszowych: ta sama czynność w Windows 11 i w macOS, różnice między klawiaturami Maca i PC, polskie znaki, zrzuty ekranu, dostępność i skróty awaryjne.">
+<link href="https://szymon-art-creator.github.io/skroty-klawiszowe.html" rel="canonical">
+<meta content="website" property="og:type">
+<meta content="pl_PL" property="og:locale">
+<meta content="Szymon-art" property="og:site_name">
+<meta content="Skróty klawiszowe — Windows 11 i macOS | Szymon-art" property="og:title">
+<meta content="Pełna ściąga ze skrótów klawiszowych: ta sama czynność w Windows 11 i w macOS, różnice między klawiaturami Maca i PC, polskie znaki, zrzuty ekranu, dostępność i skróty awaryjne." property="og:description">
+<meta content="https://szymon-art-creator.github.io/skroty-klawiszowe.html" property="og:url">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="Szymon-art — muzyka, kino, retro, tajemnice i komputery" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" name="twitter:image">
+<meta content="Skróty klawiszowe — Windows 11 i macOS | Szymon-art" name="twitter:title">
+<meta content="Pełna ściąga ze skrótów klawiszowych: ta sama czynność w Windows 11 i w macOS, różnice między klawiaturami Maca i PC, polskie znaki, zrzuty ekranu, dostępność i skróty awaryjne." name="twitter:description">
+<link href="favicon.ico" rel="icon" sizes="any">
+<link href="favicon.png" rel="icon" type="image/png">
+<title>Skróty klawiszowe — Windows 11 i macOS | Szymon-art</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root {
+    color-scheme: dark;
+    --bg: #f0ebdd;
+    --bg-deep: #e6dfd0;
+    --surface: #ffffff;
+    --surface-2: #e6dfd0;
+    --surface-3: #ddd5c2;
+    --ink: #17191c;
+    --ink-soft: #5d5b55;
+    --line: #c8c2b4;
+    --accent: #b12f28;
+    --accent-ink: #f0ebdd;
+    --accent-soft: #e6dfd0;
+    --gold: #e6b83b;
+    --gold-ink: #17191c;
+    --warn-bg: #f7ecc8;
+    --warn-line: #e6b83b;
+    --warn-ink: #6a5200;
+    --key-bg: #e6dfd0;
+    --key-edge: #8a8271;
+    --key-ink: #17191c;
+    --tag-bg: #e6b83b;
+    --tag-ink: #17191c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 10px 28px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg-deep) 0, var(--bg) 22rem) fixed, var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem 3rem; }
+
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .backlink {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    margin-top: .75rem; font-weight: 600; text-decoration: none;
+  }
+  .backlink:hover { text-decoration: underline; }
+
+  header.page-head { padding: 1rem 0 .5rem; }
+  h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.15; margin: 0;
+  }
+  h1 { font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -.01em; color: var(--ink); }
+  h2 { font-size: clamp(1.45rem, 4vw, 2rem); color: var(--gold); }
+  h3 { font-size: 1.15rem; color: var(--accent); }
+  .lede { font-size: 1.08rem; color: var(--ink-soft); max-width: 46rem; margin: .8rem 0 0; }
+  .lede strong { color: var(--ink); }
+
+  /* ---------- pasek narzędzi ---------- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg-deep);
+    padding: .8rem 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.2rem;
+  }
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: stretch; }
+  .search-box { flex: 1 1 16rem; }
+  .search-box label { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: .25rem; }
+  .search-box input {
+    width: 100%; padding: .55rem .8rem; font-size: 1rem;
+    color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: .55rem;
+  }
+  .os-filter { display: flex; gap: .4rem; align-items: flex-end; flex-wrap: wrap; }
+  .os-filter button, .print-btn {
+    padding: .55rem 1rem; font-size: .95rem; font-weight: 600; cursor: pointer;
+    color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: .55rem;
+  }
+  .os-filter button[aria-pressed="true"] {
+    background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  }
+  .print-box { display: flex; align-items: flex-end; }
+  .print-hint { margin: 0; padding: .55rem 0; font-size: .92rem; color: var(--ink-soft); white-space: nowrap; }
+  .result-count { margin: .55rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+  .no-results {
+    display: none; padding: 1.2rem; text-align: center;
+    background: var(--surface); border: 1px dashed var(--line); border-radius: .8rem;
+    color: var(--ink-soft);
+  }
+  .no-results.visible { display: block; }
+
+  /* ---------- sekcje i karty ---------- */
+  section.block {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 1rem;
+    box-shadow: var(--shadow);
+    padding: 1.3rem 1.2rem 1.2rem; margin: 0 0 1.4rem;
+  }
+  section.block > h2 { margin-bottom: .5rem; }
+  section.block > p { color: var(--ink-soft); margin: .3rem 0 1rem; max-width: 52rem; }
+  section.block > p strong { color: var(--ink); }
+
+  .callout {
+    background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: .8rem;
+    color: var(--warn-ink); padding: .9rem 1rem; margin: 1rem 0 0;
+  }
+  .callout p { margin: 0 0 .5rem; color: var(--warn-ink); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout strong { color: inherit; }
+
+  .two-levels { display: grid; gap: 1rem; margin-top: 1rem; }
+  @media (min-width: 46rem) { .two-levels { grid-template-columns: 1fr 1fr; } }
+  .level {
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: .8rem;
+    padding: 1rem;
+  }
+  .level h3 { margin-bottom: .4rem; }
+  .level p { margin: 0; color: var(--ink-soft); font-size: .96rem; }
+  .level p strong { color: var(--ink); }
+
+  /* ---------- tabele ---------- */
+  .table-scroll { overflow-x: visible; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: .97rem;
+  }
+  caption {
+    text-align: left; font-weight: 700; padding: .2rem 0 .6rem;
+    font-size: 1rem; color: var(--ink);
+  }
+  thead th {
+    text-align: left; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--ink-soft); border-bottom: 2px solid var(--line); padding: .45rem .6rem;
+  }
+  tbody th, tbody td {
+    padding: .55rem .6rem; border-bottom: 1px solid var(--line);
+    vertical-align: top; text-align: left; font-weight: 400;
+  }
+  tbody th[scope="row"] { font-weight: 600; width: 34%; }
+  tbody td { width: 33%; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+  kbd.combo {
+    display: inline-block;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: .86em; font-weight: 700; white-space: nowrap;
+    color: var(--key-ink); background: var(--key-bg);
+    border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: .4rem;
+    padding: .12rem .45rem; margin: .05rem 0;
+  }
+  .note { display: block; font-size: .85rem; color: var(--ink-soft); margin-top: .15rem; }
+  .none { color: var(--ink-soft); }
+  .tag {
+    display: inline-block; vertical-align: super; font-size: .72rem; font-weight: 800;
+    background: var(--tag-bg); color: var(--tag-ink);
+    border-radius: .35rem; padding: .05rem .35rem; margin-left: .3rem; white-space: nowrap;
+  }
+  .legend { font-size: .9rem; color: var(--ink-soft); margin-top: 1rem; }
+  .symbols { font-size: 1.05rem; letter-spacing: .02em; }
+  .symbols kbd.combo { margin-right: .15rem; }
+
+  /* filtr systemu: ukrywanie kolumny */
+  [data-os="win"] table th.col-mac, [data-os="win"] table td.col-mac,
+  [data-os="mac"] table th.col-win, [data-os="mac"] table td.col-win { display: none; }
+  [data-os="win"] tbody td, [data-os="mac"] tbody td { width: 66%; }
+
+  /* ---------- telefon: wiersze jako bloki ---------- */
+  @media (max-width: 44rem) {
+    section.block { padding: 1.1rem .9rem 1rem; }
+    table, thead, tbody, tr, th, td { display: block; width: 100% !important; }
+    thead { position: absolute; width: 1px !important; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    caption { display: block; }
+    tbody tr {
+      border: 1px solid var(--line); border-radius: .7rem;
+      padding: .6rem .7rem; margin-bottom: .6rem; background: var(--surface-2);
+    }
+    tbody th[scope="row"] { border-bottom: 0; padding: .1rem 0 .35rem; font-size: 1.02rem; }
+    tbody td { border-bottom: 0; padding: .2rem 0; }
+    tbody td::before {
+      content: attr(data-label); display: block;
+      font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--ink-soft); margin-bottom: .1rem;
+    }
+    [data-os="win"] tbody td.col-mac, [data-os="mac"] tbody td.col-win { display: none; }
+  }
+
+  footer.page-foot {
+    color: var(--ink-soft); font-size: .93rem; padding-top: .5rem;
+  }
+  footer.page-foot h2 { color: var(--gold); font-size: 1.3rem; margin-bottom: .5rem; }
+  footer.page-foot ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  footer.page-foot li { margin-bottom: .35rem; }
+  .hidden-row { display: none !important; }
+  .hidden-block { display: none !important; }
+
+  /* ---------- druk ---------- */
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #fff; --bg-deep: #fff; --surface: #fff; --surface-2: #f4f4f4; --surface-3: #eee;
+      --ink: #000; --ink-soft: #333; --line: #999; --accent: #000; --accent-ink: #fff;
+      --gold: #000; --warn-bg: #fff8e1; --warn-line: #999; --warn-ink: #000;
+      --key-bg: #fff; --key-edge: #666; --key-ink: #000; --tag-bg: #eee; --tag-ink: #000;
+    }
+    body { background: #fff; color: #000; font-size: 10.5pt; padding-bottom: 0; }
+    h1, h2, h3 { color: #000; }
+    .wrap { max-width: none; padding: 0; }
+    .toolbar, .backlink, .print-box { display: none !important; }
+    section.block { box-shadow: none; border: 1px solid #999; break-inside: avoid-page; page-break-inside: avoid; }
+    table, thead, tbody, tr, th, td { display: table; width: auto; }
+    thead { display: table-header-group; position: static; clip: auto; }
+    tbody { display: table-row-group; }
+    tr { display: table-row; }
+    th, td { display: table-cell; }
+    tbody th[scope="row"] { width: 34%; }
+    tbody td { width: 33%; }
+    kbd.combo { border-color: #666; color: #000; background: #fff; }
+    a { color: #000; text-decoration: none; }
+    .hidden-row, .hidden-block { display: revert !important; }
+    [data-os] table th.col-mac, [data-os] table td.col-mac,
+    [data-os] table th.col-win, [data-os] table td.col-win { display: table-cell !important; }
+  }
+</style>
+<style>/* Szymon-art (GitHub) palette override */
+body{font-family:Arial,sans-serif}
+h1,h2,h3{font-family:Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.5px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #16777f;outline-offset:3px}
+::selection{background:#e6b83b;color:#17191c}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav aria-label="Nawigacja strony">
+    <a class="backlink" href="index.html">← Wróć na stronę główną Szymon-art</a>
+  </nav>
+
+  <header class="page-head">
+    <h1>Skróty klawiszowe — full wypas</h1>
+    <p class="lede">Nie tylko <kbd class="combo">Alt</kbd> + <kbd class="combo">X</kbd>. Ta sama czynność, dwa systemy obok siebie:
+      <strong>Windows 11</strong> i <strong>macOS</strong> (Sequoia). Ponad sto kombinacji, które naprawdę da się wykorzystać na co dzień —
+      pogrupowanych, z wyszukiwarką i filtrem systemu. Znak <span class="tag">aplikacja</span> przy skrócie znaczy, że jego działanie zależy od programu albo ustawień.</p>
+  </header>
+
+  <div class="toolbar" role="search">
+    <div class="toolbar-row">
+      <div class="search-box">
+        <label for="szukaj">Szukaj skrótu lub czynności</label>
+        <input type="search" id="szukaj" placeholder="np. zrzut, karta, kosz, emoji, blokada…" autocomplete="off">
+      </div>
+      <div class="os-filter" role="group" aria-label="Pokaż skróty dla systemu">
+        <button type="button" id="filtr-wszystkie" aria-pressed="true">Wszystkie</button>
+        <button type="button" id="filtr-win" aria-pressed="false">Tylko Windows</button>
+        <button type="button" id="filtr-mac" aria-pressed="false">Tylko macOS</button>
+      </div>
+      <div class="print-box">
+        <p class="print-hint">Wersja do druku: <kbd class="combo">Ctrl+P</kbd> / <kbd class="combo">⌘P</kbd></p>
+      </div>
+    </div>
+    <p class="result-count" id="licznik" aria-live="polite"></p>
+  </div>
+
+  <p class="no-results" id="brak-wynikow">Nic nie pasuje do tego zapytania. Spróbuj krótszego hasła, np. „okno”, „karta” albo „kopiuj”.</p>
+
+  <main id="tresc" data-os="all">
+
+    <!-- ================= KLAWIATURY ================= -->
+    <section class="block" aria-labelledby="h-klawiatury">
+      <h2 id="h-klawiatury">Dwie klawiatury, dwa światy</h2>
+      <p>Najwięcej zamieszania robi to, że <strong>podobnie wyglądające klawisze nie zawsze robią to samo</strong>.
+        Trzeba rozdzielić dwie rzeczy: co klawisz <em>znaczy</em> w skrótach danego systemu oraz co się dzieje,
+        gdy fizycznie podepniesz klawiaturę PC do Maca (albo odwrotnie).</p>
+
+      <div class="two-levels">
+        <article class="level">
+          <h3>1. Funkcyjnie: Command ≈ Ctrl</h3>
+          <p>W skrótach aplikacji macOS klawisz <strong>Command ⌘</strong> gra tę rolę, którą w Windows gra <strong>Ctrl</strong>:
+            <kbd class="combo">⌘C</kbd> to odpowiednik <kbd class="combo">Ctrl+C</kbd>, <kbd class="combo">⌘V</kbd> — <kbd class="combo">Ctrl+V</kbd>,
+            a <kbd class="combo">⌘Z</kbd> — <kbd class="combo">Ctrl+Z</kbd>. Klawisz <strong>Windows</strong> nie jest prostym odpowiednikiem Command:
+            służy głównie do skrótów systemowych Windows (<kbd class="combo">Win+E</kbd>, <kbd class="combo">Win+L</kbd>, <kbd class="combo">Win+Tab</kbd>).
+            Z kolei macowy <strong>Control ⌃</strong> istnieje naprawdę, ale ma inną, węższą rolę niż windowsowy Ctrl —
+            używa się go m.in. do Mission Control, biurek i kliknięcia prawym przyciskiem myszy.</p>
+        </article>
+        <article class="level">
+          <h3>2. Fizycznie: klawiatura PC pod macOS</h3>
+          <p>Gdy do Maca albo Hackintosha podepniesz zwykłą klawiaturę PC, <strong>klawisz Windows zwykle działa jako Command ⌘,
+            a Alt jako Option ⌥</strong> — zależnie od mapowania w ustawieniach (Ustawienia systemowe → Klawiatura → Klawisze modyfikujące).
+            Odwrotnie też to działa: klawiatura Apple pod Windows — <strong>Command może działać jak klawisz Windows, a Option jak Alt</strong>,
+            zależnie od sterownika i mapowania. Dlatego na Hackintoshu skrót <kbd class="combo">⌘C</kbd> wciskasz fizycznie jako
+            <kbd class="combo">Win+C</kbd>.</p>
+        </article>
+      </div>
+
+      <div class="table-scroll">
+      <table>
+        <caption>Tabela odpowiedników klawiszy: Mac ↔ PC</caption>
+        <thead>
+          <tr>
+            <th scope="col">Klawisz na Macu</th>
+            <th scope="col" class="col-win">Odpowiednik w Windows</th>
+            <th scope="col" class="col-mac">Uwagi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Command <span class="symbols">⌘</span></th>
+            <td class="col-win">funkcyjnie ≈ Ctrl w skrótach aplikacji; fizycznie: klawisz Windows na klawiaturze PC podpiętej do Maca</td>
+            <td class="col-mac">Główny klawisz skrótów w macOS. Pod Windows klawiatura Apple: Command zwykle działa jak klawisz Windows.</td>
+          </tr>
+          <tr>
+            <th scope="row">Option <span class="symbols">⌥</span></th>
+            <td class="col-win">Alt (na klawiaturze PC prawy Alt to AltGr)</td>
+            <td class="col-mac">Na Macu Option służy m.in. do polskich znaków i ukrytych opcji menu. Pod Windows Option działa zwykle jak Alt.</td>
+          </tr>
+          <tr>
+            <th scope="row">Control <span class="symbols">⌃</span></th>
+            <td class="col-win">Ctrl — ale rola jest inna</td>
+            <td class="col-mac">Na Macu Control nie zastępuje Command: obsługuje m.in. biurka, Mission Control i menu kontekstowe.</td>
+          </tr>
+          <tr>
+            <th scope="row">Shift <span class="symbols">⇧</span></th>
+            <td class="col-win">Shift</td>
+            <td class="col-mac">Ten sam klawisz i ta sama rola w obu systemach.</td>
+          </tr>
+          <tr>
+            <th scope="row">Caps Lock <span class="symbols">⇪</span></th>
+            <td class="col-win">Caps Lock</td>
+            <td class="col-mac">W macOS można go też przestawić na inną funkcję w ustawieniach klawiatury.</td>
+          </tr>
+          <tr>
+            <th scope="row">Escape <span class="symbols">⎋</span></th>
+            <td class="col-win">Esc</td>
+            <td class="col-mac">Anuluje, zamyka menu i wyskakujące okna w obu systemach.</td>
+          </tr>
+          <tr>
+            <th scope="row">Return <span class="symbols">⏎</span></th>
+            <td class="col-win">Enter</td>
+            <td class="col-mac">Ten sam klawisz, inna nazwa. W Finderze Return nie otwiera pliku, tylko zmienia jego nazwę — otwiera <kbd class="combo">⌘O</kbd>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Delete <span class="symbols">⌫</span></th>
+            <td class="col-win">Backspace</td>
+            <td class="col-mac">Macowy Delete usuwa znak <em>przed</em> kursorem — jak Backspace. Usuwanie znaku za kursorem to <kbd class="combo">Fn+⌫</kbd>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Home / End / PgUp / PgDn</th>
+            <td class="col-win">osobne klawisze na klawiaturach PC</td>
+            <td class="col-mac">Małe klawiatury Apple ich nie mają: <kbd class="combo">Fn+←</kbd> = Home, <kbd class="combo">Fn+→</kbd> = End, <kbd class="combo">Fn+↑</kbd> = PgUp, <kbd class="combo">Fn+↓</kbd> = PgDn.</td>
+          </tr>
+          <tr>
+            <th scope="row">Fn / Globe <span class="symbols">🌐</span></th>
+            <td class="col-win">Fn</td>
+            <td class="col-mac">Na nowszych klawiaturach Apple Fn ma symbol globusa: zmienia język klawiatury, otwiera emoji, a z literami daje klawisze funkcyjne.</td>
+          </tr>
+          <tr>
+            <th scope="row">Klawisz Menu (aplikacji)</th>
+            <td class="col-win">osobny klawisz na wielu klawiaturach PC — otwiera menu kontekstowe; zamiennik: <kbd class="combo">Shift+F10</kbd></td>
+            <td class="col-mac">Na Macu go nie ma; menu kontekstowe to klik prawym przyciskiem albo <kbd class="combo">Ctrl+klik</kbd>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Print Screen</th>
+            <td class="col-win">PrtSc — zrzut całego ekranu</td>
+            <td class="col-mac">Na Macu takiego klawisza nie ma: zrzuty robi się skrótami <kbd class="combo">⌘+Shift+3/4/5</kbd>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Wysuń <span class="symbols">⏏</span> (Eject)</th>
+            <td class="col-win">brak odpowiednika</td>
+            <td class="col-mac">Został na starszych klawiaturach Apple; w skrótach służy m.in. do usypiania i restartu starszych Maców.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p class="legend symbols">
+        Symbole z menu macOS:
+        <kbd class="combo">⌘</kbd> Command ·
+        <kbd class="combo">⌥</kbd> Option ·
+        <kbd class="combo">⌃</kbd> Control ·
+        <kbd class="combo">⇧</kbd> Shift ·
+        <kbd class="combo">⇪</kbd> Caps Lock ·
+        <kbd class="combo">⎋</kbd> Escape ·
+        <kbd class="combo">⏎</kbd> Return ·
+        <kbd class="combo">⌫</kbd> Delete ·
+        <kbd class="combo">⏏</kbd> Eject
+      </p>
+
+      <div class="callout">
+        <p><strong>Hackintosh i klawiatura PC:</strong> klawisz Windows zwykle działa jako Command ⌘, a Alt jako Option ⌥ —
+          ale kolejność fizycznych klawiszy przy spacji jest odwrotna niż na klawiaturze Apple (na PC masz Win obok Alt, na Macu Command obok Option).
+          Jeśli palce lądują nie tam, gdzie trzeba, przestaw mapowanie: Ustawienia systemowe → Klawiatura → Skróty klawiszowe / Klawisze modyfikujące.</p>
+        <p><strong>Polskie znaki:</strong> w Windows zwykle prawy Alt (AltGr) + litera, w macOS Option ⌥ + litera —
+          w obu przypadkach zależnie od wybranego układu klawiatury (w Polsce najczęściej „Polski programisty” w Windows i „Polski” w macOS).</p>
+      </div>
+    </section>
+
+    <!-- ================= PODSTAWY ================= -->
+    <section class="block" data-category aria-labelledby="h-podstawy">
+      <h2 id="h-podstawy">Podstawy i schowek</h2>
+      <p>Chleb powszedni każdego, kto pisze, kopiuje i poprawia. To te skróty, od których warto zacząć — działają niemal wszędzie.</p>
+      <table>
+        <caption>Podstawowe czynności i praca ze schowkiem</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Kopiuj</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+C</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘C</kbd></td></tr>
+          <tr><th scope="row">Wytnij</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+X</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘X</kbd></td></tr>
+          <tr><th scope="row">Wklej</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+V</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘V</kbd></td></tr>
+          <tr><th scope="row">Wklej bez formatowania<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+V</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+V</kbd><span class="note">w części programów: ⌘+Option+Shift+V (wklej i dopasuj styl)</span></td></tr>
+          <tr><th scope="row">Cofnij</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Z</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘Z</kbd></td></tr>
+          <tr><th scope="row">Ponów (cofnij cofnięcie)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Y</kbd><span class="note">albo Ctrl+Shift+Z</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+Z</kbd></td></tr>
+          <tr><th scope="row">Zaznacz wszystko</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+A</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘A</kbd></td></tr>
+          <tr><th scope="row">Zapisz</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+S</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘S</kbd></td></tr>
+          <tr><th scope="row">Drukuj</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+P</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘P</kbd></td></tr>
+          <tr><th scope="row">Znajdź w dokumencie / na stronie</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+F</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘F</kbd></td></tr>
+          <tr><th scope="row">Znajdź i zamień<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+H</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+F</kbd></td></tr>
+          <tr><th scope="row">Nowy dokument / okno<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+N</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘N</kbd></td></tr>
+          <tr><th scope="row">Historia schowka</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+V</kbd><span class="note">za pierwszym razem trzeba włączyć historię schowka</span></td><td class="col-mac" data-label="macOS"><span class="none">— brak wbudowanej historii schowka</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= OKNA I PULPITY ================= -->
+    <section class="block" data-category aria-labelledby="h-okna">
+      <h2 id="h-okna">Okna, aplikacje i pulpity / biurka</h2>
+      <p>Przełączanie programów bez myszy, porządek na ekranie i wirtualne pulpity — w macOS nazywane biurkami (Spaces).</p>
+      <table>
+        <caption>Zarządzanie oknami, aplikacjami i pulpitami wirtualnymi</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Przełącz aplikacje</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+Tab</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Tab</kbd></td></tr>
+          <tr><th scope="row">Przełącz aplikacje wstecz</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+Shift+Tab</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+Tab</kbd></td></tr>
+          <tr><th scope="row">Przełącz okna tej samej aplikacji</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+`</kbd><span class="note">klawisz nad Tab; nie we wszystkich programach</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+`</kbd></td></tr>
+          <tr><th scope="row">Widok zadań / Mission Control</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Tab</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+↑</kbd><span class="note">albo klawisz F3 / gest na gładziku</span></td></tr>
+          <tr><th scope="row">Pokaż wszystkie okna bieżącej aplikacji</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+Tab</kbd><span class="note">przytrzymaj Alt i wybierz okno</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+↓</kbd><span class="note">App Exposé</span></td></tr>
+          <tr><th scope="row">Pokaż pulpit / biurko</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+D</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">F11</kbd><span class="note">na klawiaturach Apple: Fn+F11; starsze Maci: ⌘+F3</span></td></tr>
+          <tr><th scope="row">Minimalizuj okno</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+↓</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘M</kbd></td></tr>
+          <tr><th scope="row">Maksymalizuj okno</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+↑</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+zielony przycisk</kbd><span class="note">kliknij zielony przycisk okna z wciśniętym Option</span></td></tr>
+          <tr><th scope="row">Przyciągnij okno do lewej / prawej połowy</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+←</kbd> / <kbd class="combo">Win+→</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Fn+Ctrl+←</kbd> / <kbd class="combo">Fn+Ctrl+→</kbd><span class="note">kafelkowanie okien w macOS Sequoia</span></td></tr>
+          <tr><th scope="row">Pełny ekran<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">F11</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+⌘F</kbd></td></tr>
+          <tr><th scope="row">Zamknij okno</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+W</kbd><span class="note">w wielu programach; systemowo: Alt+F4</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘W</kbd></td></tr>
+          <tr><th scope="row">Zamknij (zakończ) aplikację</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+F4</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘Q</kbd></td></tr>
+          <tr><th scope="row">Ukryj bieżącą aplikację</th><td class="col-win" data-label="Windows 11"><span class="none">—</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘H</kbd></td></tr>
+          <tr><th scope="row">Ukryj pozostałe aplikacje</th><td class="col-win" data-label="Windows 11"><span class="none">—</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+H</kbd></td></tr>
+          <tr><th scope="row">Nowy pulpit wirtualny / biurko</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Ctrl+D</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+↑</kbd><span class="note">w Mission Control kliknij „+” w prawym górnym rogu</span></td></tr>
+          <tr><th scope="row">Następny pulpit / biurko</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Ctrl+→</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+→</kbd></td></tr>
+          <tr><th scope="row">Poprzedni pulpit / biurko</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Ctrl+←</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+←</kbd></td></tr>
+          <tr><th scope="row">Zamknij pulpit wirtualny</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Ctrl+F4</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+↑</kbd><span class="note">w Mission Control najedź na biurko i kliknij „×”</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= PLIKI ================= -->
+    <section class="block" data-category aria-labelledby="h-pliki">
+      <h2 id="h-pliki">Pliki: Eksplorator i Finder</h2>
+      <p>Poruszanie się po folderach bez odrywania rąk od klawiatury. Uwaga na jedną pułapkę: w Finderze <kbd class="combo">Return</kbd> zmienia nazwę pliku, a otwiera go <kbd class="combo">⌘O</kbd> albo <kbd class="combo">⌘+↓</kbd>.</p>
+      <table>
+        <caption>Praca z plikami i folderami w Eksploratorze plików i Finderze</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Otwórz menedżer plików</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+E</kbd><span class="note">Eksplorator plików</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘N</kbd><span class="note">nowe okno Findera (gdy Finder jest aktywny); Findera znajdziesz też w Docku</span></td></tr>
+          <tr><th scope="row">Nowy folder</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+N</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+N</kbd></td></tr>
+          <tr><th scope="row">Zmień nazwę</th><td class="col-win" data-label="Windows 11"><kbd class="combo">F2</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Return</kbd></td></tr>
+          <tr><th scope="row">Otwórz zaznaczony plik / folder</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Enter</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘O</kbd><span class="note">albo ⌘+↓</span></td></tr>
+          <tr><th scope="row">Szybki podgląd pliku (Quick Look)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+P</kbd><span class="note">włącza okienko podglądu w Eksploratorze</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Spacja</kbd><span class="note">Quick Look — podgląd bez otwierania programu</span></td></tr>
+          <tr><th scope="row">Przenieś do kosza</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Delete</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+⌫</kbd></td></tr>
+          <tr><th scope="row">Usuń trwale (bez kosza)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Shift+Delete</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+⌫</kbd><span class="note">działa na plikach już w koszu oraz z menu Plik</span></td></tr>
+          <tr><th scope="row">Właściwości / informacje o pliku</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+Enter</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘I</kbd></td></tr>
+          <tr><th scope="row">Idź do folderu / pasek adresu</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+D</kbd><span class="note">albo Ctrl+L — wpisujesz ścieżkę ręcznie</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+G</kbd><span class="note">„Idź do folderu” — wpisujesz ścieżkę, np. ~/Obrazki</span></td></tr>
+          <tr><th scope="row">Wstecz / dalej</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+←</kbd> / <kbd class="combo">Alt+→</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+[</kbd> / <kbd class="combo">⌘+]</kbd></td></tr>
+          <tr><th scope="row">Folder nadrzędny</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+↑</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+↑</kbd></td></tr>
+          <tr><th scope="row">Przenieś plik (wytnij i wklej w inne miejsce)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+X</kbd> → <kbd class="combo">Ctrl+V</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘C</kbd> → <kbd class="combo">⌘+Option+V</kbd><span class="note">Finder nie ma „wytnij” dla plików — kopiuje się, a w miejscu docelowym przenosi</span></td></tr>
+          <tr><th scope="row">Pokaż / ukryj pliki ukryte</th><td class="col-win" data-label="Windows 11"><span class="none">— ustawienie w menu Widok → Pokaż</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+.</kbd></td></tr>
+          <tr><th scope="row">Folder Pobrane / Dokumenty / Pulpit</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+D</kbd><span class="note">wpisz nazwę folderu w pasku adresu</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+L</kbd> / <kbd class="combo">⌘+Shift+O</kbd> / <kbd class="combo">⌘+Shift+D</kbd><span class="note">odpowiednio: Pobrane, Dokumenty, Biurko</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= TEKST ================= -->
+    <section class="block" data-category aria-labelledby="h-tekst">
+      <h2 id="h-tekst">Edycja tekstu</h2>
+      <p>Poruszanie się po tekście słowo po słowie i wiersz po wierszu. Najważniejsza różnica: na Macu przeskok o słowo to <kbd class="combo">Option+strzałka</kbd>, a o cały wiersz — <kbd class="combo">⌘+strzałka</kbd>.</p>
+      <table>
+        <caption>Nawigacja i zaznaczanie w tekście</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Początek / koniec wiersza</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Home</kbd> / <kbd class="combo">End</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+←</kbd> / <kbd class="combo">⌘+→</kbd><span class="note">na małych klawiaturach też: Fn+← / Fn+→, ale te przewijają dokument</span></td></tr>
+          <tr><th scope="row">Początek / koniec dokumentu</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Home</kbd> / <kbd class="combo">Ctrl+End</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+↑</kbd> / <kbd class="combo">⌘+↓</kbd></td></tr>
+          <tr><th scope="row">Słowo w lewo / w prawo</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+←</kbd> / <kbd class="combo">Ctrl+→</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+←</kbd> / <kbd class="combo">Option+→</kbd></td></tr>
+          <tr><th scope="row">Zaznacz słowo po słowie</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+←</kbd> / <kbd class="combo">Ctrl+Shift+→</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Shift+←</kbd> / <kbd class="combo">Option+Shift+→</kbd></td></tr>
+          <tr><th scope="row">Zaznacz do początku / końca wiersza</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Shift+Home</kbd> / <kbd class="combo">Shift+End</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+←</kbd> / <kbd class="combo">⌘+Shift+→</kbd></td></tr>
+          <tr><th scope="row">Usuń słowo przed kursorem</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Backspace</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+⌫</kbd></td></tr>
+          <tr><th scope="row">Usuń słowo za kursorem</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Delete</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Fn+⌫</kbd></td></tr>
+          <tr><th scope="row">Usuń znak za kursorem</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Delete</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Fn+⌫</kbd></td></tr>
+          <tr><th scope="row">Pogrubienie / kursywa / podkreślenie<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+B</kbd> / <kbd class="combo">Ctrl+I</kbd> / <kbd class="combo">Ctrl+U</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘B</kbd> / <kbd class="combo">⌘I</kbd> / <kbd class="combo">⌘U</kbd></td></tr>
+          <tr><th scope="row">Złam wiersz bez nowego akapitu<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Shift+Enter</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Shift+Return</kbd></td></tr>
+          <tr><th scope="row">Przewiń ekran w górę / w dół bez ruszania kursora</th><td class="col-win" data-label="Windows 11"><kbd class="combo">PgUp</kbd> / <kbd class="combo">PgDn</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Fn+↑</kbd> / <kbd class="combo">Fn+↓</kbd></td></tr>
+          <tr><th scope="row">Dyktowanie (pisanie głosem)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+H</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">🌐 Fn</kbd><span class="note">domyślnie dwa naciśnięcia klawisza Fn/Globe — zależnie od ustawień dyktowania</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= PRZEGLĄDARKA ================= -->
+    <section class="block" data-category aria-labelledby="h-przegladarka">
+      <h2 id="h-przegladarka">Przeglądarka i karty</h2>
+      <p>Skróty kart działają niemal tak samo w Chrome, Edge, Firefoksie i Safari — różnice zaznaczyłem tam, gdzie Safari idzie własną drogą.</p>
+      <table>
+        <caption>Praca z kartami i stronami w przeglądarce</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Nowa karta</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+T</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘T</kbd></td></tr>
+          <tr><th scope="row">Zamknij kartę</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+W</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘W</kbd></td></tr>
+          <tr><th scope="row">Przywróć zamkniętą kartę</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+T</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+T</kbd><span class="note">w Safari też: ⌘Z po zamknięciu karty</span></td></tr>
+          <tr><th scope="row">Następna / poprzednia karta</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Tab</kbd> / <kbd class="combo">Ctrl+Shift+Tab</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+Tab</kbd> / <kbd class="combo">Ctrl+Shift+Tab</kbd><span class="note">albo ⌘+Option+→ / ⌘+Option+←</span></td></tr>
+          <tr><th scope="row">Idź do karty nr 1–8<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+1</kbd> … <kbd class="combo">Ctrl+8</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘1</kbd> … <kbd class="combo">⌘8</kbd><span class="note">w Safari te skróty mogą otwierać zakładki z paska ulubionych</span></td></tr>
+          <tr><th scope="row">Nowe okno przeglądarki</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+N</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘N</kbd></td></tr>
+          <tr><th scope="row">Okno prywatne / incognito<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+N</kbd><span class="note">Chrome i Edge; Firefox: Ctrl+Shift+P</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+N</kbd><span class="note">Safari i Chrome; Firefox: ⌘+Shift+P</span></td></tr>
+          <tr><th scope="row">Pasek adresu</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+L</kbd><span class="note">albo Alt+D lub F6</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘L</kbd></td></tr>
+          <tr><th scope="row">Dodaj stronę do zakładek</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+D</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘D</kbd></td></tr>
+          <tr><th scope="row">Historia przeglądania<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+H</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘Y</kbd><span class="note">Safari; w Chrome i Firefoksie: ⌘H</span></td></tr>
+          <tr><th scope="row">Pobrane pliki<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+J</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+L</kbd><span class="note">Safari; w Chrome: ⌘+Shift+J, w Firefoksie: ⌘J</span></td></tr>
+          <tr><th scope="row">Odśwież stronę</th><td class="col-win" data-label="Windows 11"><kbd class="combo">F5</kbd><span class="note">albo Ctrl+R</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘R</kbd></td></tr>
+          <tr><th scope="row">Odśwież z pominięciem pamięci podręcznej</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+F5</kbd><span class="note">albo Ctrl+Shift+R</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+R</kbd><span class="note">w Safari: ⌘+Option+R</span></td></tr>
+          <tr><th scope="row">Powiększ / pomniejsz / resetuj powiększenie</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl++</kbd> / <kbd class="combo">Ctrl+−</kbd> / <kbd class="combo">Ctrl+0</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+</kbd> / <kbd class="combo">⌘−</kbd> / <kbd class="combo">⌘0</kbd></td></tr>
+          <tr><th scope="row">Narzędzia programistyczne<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">F12</kbd><span class="note">albo Ctrl+Shift+I</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+I</kbd><span class="note">w Safari wymaga włączenia menu Programowanie</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= ZRZUTY ================= -->
+    <section class="block" data-category aria-labelledby="h-zrzuty">
+      <h2 id="h-zrzuty">Zrzuty ekranu i nagrywanie</h2>
+      <p>W Windows za zrzuty odpowiada głównie narzędzie Wycinanie, w macOS — wbudowany program Zrzut ekranu. W obu systemach zrzut da się wykonać bez otwierania żadnego programu.</p>
+      <table>
+        <caption>Zrzuty ekranu i nagrywanie ekranu</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Zrzut całego ekranu</th><td class="col-win" data-label="Windows 11"><kbd class="combo">PrtSc</kbd><span class="note">kopiuje do schowka; Win+PrtSc zapisuje od razu do pliku w Obrazy → Zrzuty ekranu</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+3</kbd></td></tr>
+          <tr><th scope="row">Zrzut wybranego fragmentu</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Shift+S</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+4</kbd><span class="note">przeciągnij celownikiem po fragmencie ekranu</span></td></tr>
+          <tr><th scope="row">Zrzut jednego okna</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+PrtSc</kbd><span class="note">aktywne okno do schowka</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+4</kbd>, potem <kbd class="combo">Spacja</kbd><span class="note">wskaż okno aparatem i kliknij</span></td></tr>
+          <tr><th scope="row">Zrzut prosto do schowka</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Shift+S</kbd><span class="note">każdy wycinek trafia do schowka</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+⌘+Shift+3</kbd> / <kbd class="combo">Ctrl+⌘+Shift+4</kbd><span class="note">dodany Ctrl zamienia zapis do pliku na kopiowanie do schowka</span></td></tr>
+          <tr><th scope="row">Panel zrzutów i nagrywania z opcjami</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Shift+S</kbd><span class="note">pasek narzędzia Wycinanie: prostokąt, okno, pełny ekran, odręczny</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+5</kbd><span class="note">wszystkie tryby, miejsce zapisu i licznik czasu w jednym miejscu</span></td></tr>
+          <tr><th scope="row">Nagrywanie ekranu</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Alt+R</kbd><span class="note">Xbox Game Bar — start/stop nagrania; panel: Win+G</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+5</kbd><span class="note">wybierz „Nagraj cały ekran” albo „Nagraj wybrany fragment”</span></td></tr>
+          <tr><th scope="row">Zrzut z opóźnieniem</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Shift+S</kbd><span class="note">w narzędziu Wycinanie ustaw opóźnienie 3/5/10 s</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+5</kbd><span class="note">Opcje → Licznik: 5 lub 10 s</span></td></tr>
+          <tr><th scope="row">Anuluj robienie zrzutu</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Esc</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Esc</kbd></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= SYSTEM ================= -->
+    <section class="block" data-category aria-labelledby="h-system">
+      <h2 id="h-system">System, ustawienia i wyszukiwanie</h2>
+      <p>Skróty, które otwierają to, do czego zwykle przeklikuje się przez trzy menu. Gwiazda sekcji to <kbd class="combo">Win+X</kbd> — menu szybkiego dostępu do narzędzi administracyjnych — oraz <kbd class="combo">Win+R</kbd> z oknem Uruchamianie.</p>
+      <table>
+        <caption>Skróty systemowe, ustawienia i wyszukiwanie</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Wyszukiwanie systemowe</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+S</kbd><span class="note">albo sam klawisz Win i zacznij pisać</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Spacja</kbd><span class="note">Spotlight — szuka plików, programów i w sieci</span></td></tr>
+          <tr><th scope="row">Menu Start / Launchpad</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">F4</kbd><span class="note">Launchpad z siatką aplikacji; na nowych klawiaturach Fn+F4</span></td></tr>
+          <tr><th scope="row">Menu szybkich łączy (administracyjne)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+X</kbd><span class="note">Menedżer urządzeń, Zarządzanie dyskami, Terminal, zamykanie systemu…</span></td><td class="col-mac" data-label="macOS"><span class="none">— odpowiednika brak; odpowiedniki narzędzi kryją się w Ustawieniach systemowych i folderze Narzędzia</span></td></tr>
+          <tr><th scope="row">Okno Uruchamianie</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+R</kbd><span class="note">wpisz np. msconfig, regedit, shell:startup</span></td><td class="col-mac" data-label="macOS"><span class="none">— odpowiednika brak; programy uruchamiaj przez Spotlight (⌘+Spacja)</span></td></tr>
+          <tr><th scope="row">Ustawienia systemowe</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+I</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+,</kbd><span class="note">ustawienia bieżącej aplikacji; Ustawienia systemowe otwórz przez Spotlight</span></td></tr>
+          <tr><th scope="row">Szybkie ustawienia / Centrum sterowania</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+A</kbd><span class="note">Wi-Fi, Bluetooth, jasność, tryb samolotowy</span></td><td class="col-mac" data-label="macOS"><span class="none">— kliknij ikonę Centrum sterowania na pasku menu</span></td></tr>
+          <tr><th scope="row">Centrum powiadomień / kalendarz</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+N</kbd></td><td class="col-mac" data-label="macOS"><span class="none">— kliknij datę i godzinę na pasku menu</span></td></tr>
+          <tr><th scope="row">Menedżer zadań / Monitor aktywności</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+Esc</kbd><span class="note">od razu, bez ekranu pośredniego Ctrl+Alt+Delete</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Spacja</kbd><span class="note">wpisz „Monitor aktywności” — osobnego skrótu system nie ma</span></td></tr>
+          <tr><th scope="row">Zablokuj komputer</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+L</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+⌘Q</kbd></td></tr>
+          <tr><th scope="row">Wyloguj użytkownika</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+X</kbd>, potem <kbd class="combo">U</kbd>, <kbd class="combo">I</kbd><span class="note">z menu szybkich łączy</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Shift+Q</kbd><span class="note">z potwierdzeniem; bez potwierdzenia dodaj Option</span></td></tr>
+          <tr><th scope="row">Przełącz język / układ klawiatury</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Spacja</kbd><span class="note">albo Alt+Shift</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+Spacja</kbd><span class="note">albo klawisz Globe 🌐 — zależnie od ustawień</span></td></tr>
+          <tr><th scope="row">Klawiatura ekranowa</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Ctrl+O</kbd></td><td class="col-mac" data-label="macOS"><span class="none">— Podgląd klawiatury włącza się w Ustawieniach (Klawiatura → Źródła wprowadzania)</span></td></tr>
+          <tr><th scope="row">Uśpij komputer</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+X</kbd>, potem <kbd class="combo">U</kbd>, <kbd class="combo">S</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+⏏</kbd><span class="note">na klawiaturach bez Eject: przytrzymaj przycisk zasilania / Touch ID</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= EMOJI I ZNAKI ================= -->
+    <section class="block" data-category aria-labelledby="h-emoji">
+      <h2 id="h-emoji">Emoji, symbole i polskie znaki</h2>
+      <p>Polskie znaki diakrytyczne wpisuje się „w locie”: w Windows prawym Altem, w macOS klawiszem Option — w obu przypadkach z literą bazową (a→ą, s→ś, z→ż, x→ź). Wyjątek, o którym warto pamiętać: samo <strong>ó</strong> to zawsze litera „o”, a <strong>ł</strong> — litera „l”.</p>
+      <table>
+        <caption>Emoji, symbole specjalne i polskie znaki diakrytyczne</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Panel emoji i symboli</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+.</kbd><span class="note">kropka; działa też Win+; — emoji, GIF-y, symbole i historia schowka</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+⌘+Spacja</kbd><span class="note">Przeglądarka znaków; na nowych klawiaturach także klawisz Globe 🌐</span></td></tr>
+          <tr><th scope="row">Polskie znaki: ą ć ę ł ń ó ś ź ż</th><td class="col-win" data-label="Windows 11"><kbd class="combo">AltGr+litera</kbd><span class="note">prawy Alt + A C E L N O S X Z (X daje ź, Z daje ż); układ „Polski programisty”</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+litera</kbd><span class="note">Option + A C E L N O S X Z — tak samo: X daje ź, Z daje ż; układ „Polski”</span></td></tr>
+          <tr><th scope="row">Wielkie polskie znaki: Ą Ć Ę Ł Ń Ó Ś Ź Ż</th><td class="col-win" data-label="Windows 11"><kbd class="combo">AltGr+Shift+litera</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Shift+litera</kbd></td></tr>
+          <tr><th scope="row">Znak euro €<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">AltGr+U</kbd><span class="note">w układzie „Polski programisty”</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Shift+2</kbd><span class="note">zależnie od układu klawiatury</span></td></tr>
+          <tr><th scope="row">Twarda (niełamliwa) spacja<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+Spacja</kbd><span class="note">m.in. Word i LibreOffice</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Spacja</kbd></td></tr>
+          <tr><th scope="row">Pauza / półpauza<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+− (num.)</kbd><span class="note">półpauza w Wordzie; pauza: Ctrl+Alt+− (num.)</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+−</kbd><span class="note">półpauza; pauza: Option+Shift+−</span></td></tr>
+          <tr><th scope="row">Polskie cudzysłowy „ ”<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><span class="none">— edytory wstawiają je automatycznie po włączeniu polskich reguł językowych</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Shift+X</kbd> / <kbd class="combo">Option+Shift+C</kbd><span class="note">„ otwierający i ” zamykający — zależnie od układu</span></td></tr>
+          <tr><th scope="row">Znak stopni ° i inne symbole</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+.</kbd><span class="note">zakładka Symbole w panelu emoji</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Shift+8</kbd><span class="note">znak °; więcej symboli: Ctrl+⌘+Spacja</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= DOSTĘPNOŚĆ ================= -->
+    <section class="block" data-category aria-labelledby="h-dostepnosc">
+      <h2 id="h-dostepnosc">Dostępność</h2>
+      <p>Skróty ułatwień dostępu. Część z nich trzeba najpierw włączyć w ustawieniach — zaznaczyłem to w uwagach. Lupa i czytnik ekranu przydają się nie tylko osobom słabowidzącym: Lupa świetnie sprawdza się też do pokazywania czegoś na ekranie drugiej osobie.</p>
+      <table>
+        <caption>Skróty ułatwień dostępu w Windows 11 i macOS</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Lupa: włącz / wyłącz</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win++</kbd> / <kbd class="combo">Win+Esc</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+8</kbd><span class="note">włącza/wyłącza zoom — wymaga włączenia w Ustawieniach → Dostępność → Zoom</span></td></tr>
+          <tr><th scope="row">Lupa / zoom: powiększ i pomniejsz</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win++</kbd> / <kbd class="combo">Win+−</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+Option+=</kbd> / <kbd class="combo">⌘+Option+−</kbd></td></tr>
+          <tr><th scope="row">Czytnik ekranu: Narrator / VoiceOver</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Ctrl+Enter</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘+F5</kbd><span class="note">albo potrójne naciśnięcie Touch ID</span></td></tr>
+          <tr><th scope="row">Wysoki kontrast</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Lewy Alt+Lewy Shift+PrtSc</kbd><span class="note">wymaga włączenia skrótu w ustawieniach dostępności</span></td><td class="col-mac" data-label="macOS"><span class="none">— motywy kontrastowe włącza się w Ustawieniach → Dostępność → Ekran</span></td></tr>
+          <tr><th scope="row">Odwróć kolory ekranu</th><td class="col-win" data-label="Windows 11"><span class="none">— filtry kolorów: Win+Ctrl+C po włączeniu skrótu w ustawieniach</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+Option+⌘+8</kbd><span class="note">wymaga włączenia w Ustawieniach → Dostępność → Skróty</span></td></tr>
+          <tr><th scope="row">Klawisze lepkie (modyfikatory „na raty”)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Shift ×5</kbd><span class="note">pięć naciśnięć Shifta włącza Klawisze trwałe</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Shift ×5</kbd><span class="note">po włączeniu opcji w Ustawieniach → Dostępność → Klawiatura</span></td></tr>
+          <tr><th scope="row">Klawisze filtrujące (ignorowanie krótkich naciśnięć)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Prawy Shift (8 s)</kbd><span class="note">przytrzymaj prawy Shift przez 8 sekund</span></td><td class="col-mac" data-label="macOS"><span class="none">— odpowiednik to „Wolne klawisze” w Ustawieniach → Dostępność → Klawiatura</span></td></tr>
+          <tr><th scope="row">Sterowanie wskaźnikiem z klawiatury (klawisze myszy)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Lewy Alt+Lewy Shift+Num Lock</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option ×5</kbd><span class="note">pięć naciśnięć Option — po włączeniu opcji w ustawieniach dostępności</span></td></tr>
+          <tr><th scope="row">Panel skrótów dostępności</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+U</kbd><span class="note">otwiera ustawienia ułatwień dostępu</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+⌘+F5</kbd><span class="note">panel szybkiego włączania funkcji dostępności</span></td></tr>
+          <tr><th scope="row">Napisy na żywo<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+Ctrl+L</kbd></td><td class="col-mac" data-label="macOS"><span class="none">— napisy na żywo włącza się w Ustawieniach → Dostępność → Napisy</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= AWARYJNE ================= -->
+    <section class="block" data-category aria-labelledby="h-awaryjne">
+      <h2 id="h-awaryjne">Awaryjne i zamykanie</h2>
+      <p>Gdy program przestaje odpowiadać albo trzeba szybko skończyć pracę. Zasada bezpieczeństwa: <strong>najpierw wymuszenie zamknięcia jednej aplikacji, dopiero na końcu restart</strong> — i zawsze po zapisaniu tego, co się da.</p>
+      <table>
+        <caption>Skróty awaryjne: zawieszony program, blokada, zamykanie systemu</caption>
+        <thead>
+          <tr><th scope="col">Czynność</th><th scope="col" class="col-win">Windows 11</th><th scope="col" class="col-mac">macOS</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Wymuś zamknięcie aplikacji</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+Esc</kbd><span class="note">w Menedżerze zadań zaznacz program i „Zakończ zadanie”</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+⌘+Esc</kbd><span class="note">okno „Wymuś koniec” — wybierz program i potwierdź</span></td></tr>
+          <tr><th scope="row">Natychmiastowe wymuszenie zamknięcia aktywnej aplikacji</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Alt+F4</kbd><span class="note">gdy program jeszcze reaguje na klawiaturę</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+⌘+Shift+Esc</kbd><span class="note">przytrzymaj 3 sekundy — bez okna potwierdzenia</span></td></tr>
+          <tr><th scope="row">Ekran bezpieczeństwa (zmiana hasła, wylogowanie, Menedżer zadań)</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Alt+Delete</kbd></td><td class="col-mac" data-label="macOS"><span class="none">— odpowiednika brak</span></td></tr>
+          <tr><th scope="row">Uruchom ponownie Eksplorator / Finder</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Ctrl+Shift+Esc</kbd><span class="note">w Menedżerze zadań: Eksplorator Windows → Uruchom ponownie</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Option+Ctrl+klik w ikonę Findera</kbd><span class="note">z menu kontekstowego Docka wybierz „Uruchom ponownie”</span></td></tr>
+          <tr><th scope="row">Zablokuj ekran natychmiast</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+L</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+⌘Q</kbd></td></tr>
+          <tr><th scope="row">Zamknij system</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+X</kbd>, potem <kbd class="combo">U</kbd>, <kbd class="combo">U</kbd><span class="note">na pulpicie działa też Alt+F4 → Zamknij</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+⌘+⏏</kbd><span class="note">na nowszych Macach: menu Apple → Wyłącz; zamyka wszystkie programy bez pytania</span></td></tr>
+          <tr><th scope="row">Uruchom ponownie</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Win+X</kbd>, potem <kbd class="combo">U</kbd>, <kbd class="combo">R</kbd></td><td class="col-mac" data-label="macOS"><kbd class="combo">Ctrl+⌘+przycisk zasilania</kbd><span class="note">wymuszony restart bez pytania o zapis — tylko gdy inaczej się nie da</span></td></tr>
+          <tr><th scope="row">Tryb bezpieczny przy starcie<span class="tag">aplikacja</span></th><td class="col-win" data-label="Windows 11"><kbd class="combo">Shift+Uruchom ponownie</kbd><span class="note">przytrzymaj Shift, klikając „Uruchom ponownie” — otworzy opcje zaawansowane</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">Shift przy starcie</kbd><span class="note">przytrzymaj Shift podczas uruchamiania Maca (na Apple silicon: przytrzymaj przycisk zasilania i wybierz opcje)</span></td></tr>
+          <tr><th scope="row">Anuluj / przerwij bieżącą operację</th><td class="col-win" data-label="Windows 11"><kbd class="combo">Esc</kbd><span class="note">w terminalu: Ctrl+C</span></td><td class="col-mac" data-label="macOS"><kbd class="combo">⌘.</kbd><span class="note">kropka z Command przerywa wiele operacji; w Terminalu: Ctrl+C</span></td></tr>
+        </tbody>
+      </table>
+
+      <p class="legend">Znak <span class="tag">aplikacja</span> oznacza skrót zależny od programu, wersji systemu albo ustawień — w Twojej aplikacji może działać inaczej albo wcale.
+        Symbole macOS: ⌘ Command · ⌥ Option · ⌃ Control · ⇧ Shift · ⌫ Delete · ⏏ Eject.</p>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <h2>Źródła</h2>
+    <ul>
+      <li><a href="https://support.microsoft.com/pl-pl/windows/hardware/input-devices/windows-keyboard-tips-and-tricks" rel="noopener">Microsoft: Porady i wskazówki dotyczące klawiatury w systemie Windows</a></li>
+      <li><a href="https://support.microsoft.com/pl-pl/accessibility/windows/windows-keyboard-shortcuts-for-accessibility" rel="noopener">Microsoft: Skróty klawiszowe ułatwień dostępu w systemie Windows</a></li>
+      <li><a href="https://support.apple.com/pl-pl/102650" rel="noopener">Apple: Skróty klawiszowe na Macu</a></li>
+    </ul>
+    <p><a href="index.html">← Wróć na stronę główną Szymon-art</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("szukaj");
+  var licznik = document.getElementById("licznik");
+  var brak = document.getElementById("brak-wynikow");
+  var tresc = document.getElementById("tresc");
+  var sekcje = Array.prototype.slice.call(document.querySelectorAll("section[data-category]"));
+  var wszystkieWiersze = Array.prototype.slice.call(document.querySelectorAll("section[data-category] tbody tr"));
+
+  function bezOgonkow(s) {
+    return s.toLowerCase()
+      .replace(/ą/g, "a").replace(/ć/g, "c").replace(/ę/g, "e")
+      .replace(/ł/g, "l").replace(/ń/g, "n").replace(/ó/g, "o")
+      .replace(/ś/g, "s").replace(/ź/g, "z").replace(/ż/g, "z")
+      .replace(/⌘/g, "cmd command ").replace(/⌥/g, "option alt ")
+      .replace(/⌃/g, "control ctrl ").replace(/⇧/g, "shift ")
+      .replace(/⌫/g, "delete backspace ");
+  }
+
+  function filtruj() {
+    var q = bezOgonkow(input.value.trim());
+    var widoczne = 0;
+    sekcje.forEach(function (sek) {
+      var sekWidoczna = 0;
+      Array.prototype.forEach.call(sek.querySelectorAll("tbody tr"), function (tr) {
+        var pasuje = q === "" || bezOgonkow(tr.textContent).indexOf(q) !== -1;
+        tr.classList.toggle("hidden-row", !pasuje);
+        if (pasuje) { sekWidoczna++; widoczne++; }
+      });
+      sek.classList.toggle("hidden-block", sekWidoczna === 0);
+    });
+    brak.classList.toggle("visible", widoczne === 0);
+    licznik.textContent = q === ""
+      ? "Wszystkich skrótów w ściągze: " + wszystkieWiersze.length + "."
+      : "Znaleziono: " + widoczne + " z " + wszystkieWiersze.length + " skrótów.";
+  }
+
+  input.addEventListener("input", filtruj);
+
+  var przyciski = {
+    all: document.getElementById("filtr-wszystkie"),
+    win: document.getElementById("filtr-win"),
+    mac: document.getElementById("filtr-mac")
+  };
+  function ustawSystem(tryb) {
+    tresc.setAttribute("data-os", tryb);
+    Object.keys(przyciski).forEach(function (k) {
+      przyciski[k].setAttribute("aria-pressed", k === tryb ? "true" : "false");
+    });
+  }
+  przyciski.all.addEventListener("click", function () { ustawSystem("all"); });
+  przyciski.win.addEventListener("click", function () { ustawSystem("win"); });
+  przyciski.mac.addEventListener("click", function () { ustawSystem("mac"); });
+
+  filtruj();
+})();
+</script>
+</body>
+</html>

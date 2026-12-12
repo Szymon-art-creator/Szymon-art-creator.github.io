@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Android na PC bez mieszania pojęć: Android-x86, Bliss OS, PrimeOS, FydeOS, Waydroid oraz emulatory na Windows — BlueStacks, LDPlayer, NoxPlayer, MEmu, MuMu, GameLoop, Google Play Games i Android Studio. Architektura, wymagania, status i oficjalne linki.">
+<link href="https://szymon-art-creator.github.io/android-na-pc.html" rel="canonical">
+<meta content="website" property="og:type">
+<meta content="pl_PL" property="og:locale">
+<meta content="Szymon-art" property="og:site_name">
+<meta content="Android na PC i emulatory na Windows — Szymon-art" property="og:title">
+<meta content="Android na PC bez mieszania pojęć: Android-x86, Bliss OS, PrimeOS, FydeOS, Waydroid oraz emulatory na Windows — BlueStacks, LDPlayer, NoxPlayer, MEmu, MuMu, GameLoop, Google Play Games i Android Studio. Architektura, wymagania, status i oficjalne linki." property="og:description">
+<meta content="https://szymon-art-creator.github.io/android-na-pc.html" property="og:url">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="Szymon-art — muzyka, kino, retro, tajemnice i komputery" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" name="twitter:image">
+<meta content="Android na PC i emulatory na Windows — Szymon-art" name="twitter:title">
+<meta content="Android na PC bez mieszania pojęć: Android-x86, Bliss OS, PrimeOS, FydeOS, Waydroid oraz emulatory na Windows — BlueStacks, LDPlayer, NoxPlayer, MEmu, MuMu, GameLoop, Google Play Games i Android Studio. Architektura, wymagania, status i oficjalne linki." name="twitter:description">
+<link href="favicon.ico" rel="icon" sizes="any">
+<link href="favicon.png" rel="icon" type="image/png">
+<title>Android na PC i emulatory na Windows — Szymon-art</title>
+<style>
+:root{color-scheme:dark;--bg:#f0ebdd;--bg2:#e6dfd0;--panel:#ffffff;--panel2:#201c3d;--line:#c8c2b4;--text:#17191c;--muted:#5d5b55;--lav:#b12f28;--gold:#e6b83b;--gold-dim:#c99b1b;--code-bg:#100d20;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 340px);color:var(--text);font-family:Verdana,Geneva,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--lav)}a:hover,a:focus{color:var(--gold)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 48px}
+.backlink{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--muted);text-decoration:none;font-size:.92rem}
+.kicker{margin:10px 0 6px;color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:0 0 12px;font-size:2.15rem;line-height:1.2}h1 .accent{color:var(--lav)}
+.lede{margin:0;max-width:48em;color:var(--muted);font-size:1.06rem}.lede strong{color:var(--text)}
+nav.toc{margin:26px 0 8px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+nav.toc h2{margin:0 0 10px;font-size:1rem;color:var(--gold)}
+nav.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:34px}nav.toc li{margin:0 0 6px;break-inside:avoid}nav.toc a{text-decoration:none}
+section{margin-top:38px}h2.sec{margin:0 0 6px;font-size:1.5rem;line-height:1.25;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h2.sec .no{color:var(--gold);margin-right:.35em}h3{margin:22px 0 6px;font-size:1.13rem;color:var(--lav)}
+p{margin:0 0 12px}.sec-intro{color:var(--muted);max-width:50em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:16px 0}
+.panel.gold{border-color:var(--gold-dim)}.panel h3{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.grid2 .panel{margin:0}
+ul.tight,ol.tight{margin:6px 0 12px;padding-left:1.35em}ul.tight li,ol.tight li{margin-bottom:5px}
+code{font-family:Consolas,"Lucida Console",Menlo,monospace;font-size:.92em;background:var(--code-bg);border:1px solid var(--line);border-radius:5px;padding:.05em .35em;color:var(--gold)}
+.note{color:var(--muted);font-size:.93rem}strong.hl{color:var(--gold)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0 20px;background:var(--panel);border:1px solid var(--line);font-size:.92rem}
+caption{caption-side:top;text-align:left;padding:0 0 8px;color:var(--muted);font-size:.92rem;font-style:italic}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--panel2);color:var(--gold);font-size:.88rem}tbody tr:last-child td{border-bottom:none}tbody th{color:var(--lav)}
+.tag{display:inline-block;padding:.05em .55em;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid var(--gold-dim);color:var(--gold);white-space:nowrap}
+.tag.lav{border-color:var(--lav);color:var(--lav)}
+.sources{margin:10px 0;padding-left:1.35em}.sources li{margin-bottom:7px;overflow-wrap:anywhere}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:720px){h1{font-size:1.62rem}h2.sec{font-size:1.28rem}nav.toc ol{columns:1}.grid2{grid-template-columns:1fr}table{font-size:.86rem}th,td{padding:8px 9px}}
+@media print{:root{color-scheme:light}body{background:#fff;color:#000;font-size:11.5pt}.wrap{max-width:none;padding:0}a{color:#000}.backlink,nav.toc{display:none}.lede,.sec-intro,.note{color:#222}.panel,table{background:#fff;border-color:#999}thead th{background:#eee;color:#000}tbody th,h3{color:#000}}
+</style>
+<style>/* Szymon-art (GitHub) palette override */
+body{font-family:Arial,sans-serif}
+h1,h2,h3{font-family:Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.5px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #16777f;outline-offset:3px}
+::selection{background:#e6b83b;color:#17191c}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="index.html">← Szymon-art · strona główna</a>
+<main>
+<header>
+<p class="kicker">Komputery · Android</p>
+<h1>Android na PC <span class="accent">i emulatory na Windows</span></h1>
+<p class="lede">Krótka odpowiedź: <strong>Android 17 istnieje, ale nie ma oficjalnego, instalowalnego Androida 17 na zwykły komputer PC</strong>. Na PC mamy stare lub wstrzymane systemy natywne, FydeOS oparty na ChromiumOS, kontener Waydroid na Linuksie oraz emulatory działające pod Windows. Te cztery rzeczy to nie to samo — i właśnie dlatego łatwo się w nich pogubić.</p>
+<p class="note">Stan sprawdzony 10 grudnia 2026 r. Lista obejmuje znane, publicznie opisane projekty; nie jest to obietnica, że gdzieś nie istnieje jeszcze jeden niszowy build. Przy wymaganiach wyraźnie oznaczono, co podaje producent, a co jest praktyczną rekomendacją.</p>
+</header>
+<nav class="toc" aria-labelledby="toc-title">
+<h2 id="toc-title">Spis treści</h2>
+<ol>
+<li><a href="#kategorie">Cztery kategorie, których nie wolno mieszać</a></li>
+<li><a href="#android17">Czy jest Android 17 na PC?</a></li>
+<li><a href="#natywne">Natywny Android na PC</a></li>
+<li><a href="#fydeos">FydeOS i ChromeOS Flex</a></li>
+<li><a href="#waydroid">Waydroid na Linuksie</a></li>
+<li><a href="#historyczne">Phoenix OS i Remix OS</a></li>
+<li><a href="#emulatory">Emulatory i środowiska na Windows</a></li>
+<li><a href="#porownanie">Tabela porównawcza</a></li>
+<li><a href="#wybor">Co wybrać?</a></li>
+<li><a href="#checklista">Checklista przed instalacją</a></li>
+<li><a href="#zrodla">Źródła i oficjalne linki</a></li>
+</ol>
+</nav>
+
+<section id="kategorie">
+<h2 class="sec"><span class="no">1.</span>Cztery kategorie, których nie wolno mieszać</h2>
+<div class="grid2">
+<div class="panel"><h3>Natywny Android na PC</h3><p>System uruchamia się zamiast Windows, z dysku albo pendrive’a. Przykłady: Android-x86, Bliss OS, PrimeOS. Największy problem to sterowniki Wi-Fi, dźwięku, grafiki i dotyku oraz brak aktualizacji.</p></div>
+<div class="panel"><h3>ChromiumOS z aplikacjami Androida</h3><p>Podstawą jest system podobny do ChromeOS, a Android działa w osobnym podsystemie. Tak działa FydeOS. To nie jest czysty Android, choć wiele aplikacji Androida się uruchomi.</p></div>
+<div class="panel"><h3>Kontener na Linuksie</h3><p>Waydroid uruchamia pełny Android w kontenerze LXC, współdzieląc jądro Linuksa. Nie instaluje się go zamiast systemu i nie jest klasycznym emulatorem.</p></div>
+<div class="panel"><h3>Emulator na Windows</h3><p>Program działa w oknie Windows i udaje telefon lub tablet. Najłatwiejszy start, zwykle najlepszy do gier, ale zużywa RAM i wymaga wirtualizacji sprzętowej.</p></div>
+</div>
+<p><strong class="hl">Architektura w jednym zdaniu:</strong> zwykły PC ma procesor x86 32-bit albo x86_64 64-bit; telefony zwykle ARM/ARM64. Aplikacja napisana wyłącznie pod ARM może nie działać na PC, chyba że system ma warstwę tłumaczącą kod ARM. Dziś sensowny wybór to prawie zawsze <strong>x86_64</strong>; 32-bit ma znaczenie głównie przy bardzo starym sprzęcie z Legacy BIOS.</p>
+</section>
+
+<section id="android17">
+<h2 class="sec"><span class="no">2.</span>Czy jest Android 17 na PC?</h2>
+<p>Android 17 jest bieżącą generacją Androida dla obsługiwanych telefonów, kodu źródłowego AOSP i emulatora w Android Studio. To jednak nie oznacza gotowego ISO na zwykły PC. Obrazy GSI są przeznaczone dla zgodnych urządzeń mobilnych z Treble, zwykle ARM64, a nie dla dowolnego laptopa z UEFI.</p>
+<div class="panel gold"><h3>Uczciwy wniosek</h3><p>Jeżeli ktoś oferuje „oficjalny Android 17 ISO na każdy PC”, trzeba traktować to jako sygnał ostrzegawczy. Może to być nieoficjalny build, przeróbka emulatora albo zwykły chwyt reklamowy. Bezpieczne drogi do nowszego Androida na komputerze to emulator — np. Android Studio z obrazem Androida 17, MuMu z Androidem 15 albo LDPlayer 14 beta — a nie instalacja natywnego systemu.</p></div>
+</section>
+
+<section id="natywne">
+<h2 class="sec"><span class="no">3.</span>Natywny Android na PC</h2>
+<p class="sec-intro">To są systemy uruchamiane bezpośrednio na sprzęcie. Niestety żaden z trzech znanych projektów nie daje dziś świeżego, regularnie aktualizowanego Androida na dowolny PC.</p>
+
+<h3>Android-x86 — klasyk, ale publiczne wydania są stare</h3>
+<p><span class="tag">status: legacy / eksperymentalny</span></p>
+<ul class="tight">
+<li><strong>Baza:</strong> publiczne stabilne wydania to Android-x86 9.0-r2 (Android 9) oraz 8.1-r6 (Android 8.1). Nowsze gałęzie źródłowe nie są równoważne gotowemu, wspieranemu ISO.</li>
+<li><strong>Architektura i start:</strong> obrazy 32-bit i 64-bit; 64-bit dla większości nowszych maszyn, 32-bit głównie dla starszych z Legacy BIOS. Możliwy start z USB i instalacja obok innego systemu, ale konfiguracja bootloadera wymaga ostrożności.</li>
+<li><strong>Wymagania praktyczne</strong> (projekt nie publikuje jednej tabeli): procesor x86/x86_64, minimum praktyczne 2 GB RAM, sensownie 4 GB; co najmniej 8–16 GB miejsca; grafika Intel/AMD zwykle bezpieczniejsza niż egzotyczne układy. Akceleracja Mesa działa tylko na obsługiwanych sterownikach.</li>
+<li><strong>Google Play:</strong> nie należy zakładać pełnej certyfikacji ani działania każdej usługi Google. Dostępność zależy od obrazu i konfiguracji.</li>
+<li><strong>Bezpieczeństwo:</strong> stare wydania oznaczają stare poprawki. Do bankowości i głównego konta Google to zły pomysł.</li>
+<li><strong>Dla kogo:</strong> do zabawy, nauki i ożywienia starego sprzętu w sieci domowej, nie jako jedyny bezpieczny system na co dzień.</li>
+<li><strong>Oficjalnie:</strong> <a href="https://www.android-x86.org/releases.html">lista wydań Android-x86</a>.</li>
+</ul>
+
+<h3>Bliss OS — rozwój trwa, publiczne obrazy wstrzymane</h3>
+<p><span class="tag">status: brak bieżącego publicznego ISO</span></p>
+<ul class="tight">
+<li><strong>Baza:</strong> archiwalna linia Bliss OS 16 oparta była na Androidzie 13; starsze linie 14/15 odpowiadały Androidowi 11/12. Projekt informuje, że publiczne obrazy są wstrzymane, a stare buildy z SourceForge są archiwum bez aktualizacji i oficjalnego wsparcia.</li>
+<li><strong>Architektura i start:</strong> Bliss OS 16 celował w x86_64-v2, czyli nowsze procesory niż bardzo stare Core 2 Duo. Instalator USB obsługiwał drogi Legacy i EFI; dokumentacja zalecała m.in. wyłączenie Secure Boot i szyfrowania dysku oraz tryb AHCI.</li>
+<li><strong>Wymagania praktyczne:</strong> 4 GB RAM jako podłoga, 8 GB wygodniej; 16–32 GB miejsca; grafika Intel/AMD z dobrym wsparciem Mesa. Tłumaczenie aplikacji ARM zależy od wariantu i procesora x86_64-v2.</li>
+<li><strong>Google Play:</strong> zależał od wariantu archiwalnego buildu, np. vanilla/gapps/foss. Nie ma gwarancji certyfikacji ani przyszłych aktualizacji.</li>
+<li><strong>Bezpieczeństwo:</strong> archiwalny build nie dostanie poprawek i nie zaktualizuje się do nowego drzewa; przyszła wersja ma wymagać czystej instalacji.</li>
+<li><strong>Dla kogo:</strong> dla cierpliwych testerów, którzy rozumieją słowo „archiwum”. Na dziś nie jest to prosta rekomendacja do pobrania.</li>
+<li><strong>Oficjalnie:</strong> <a href="https://blissos.org/status.html">status Bliss OS</a> i <a href="https://blissos.org/download.html">strona pobierania</a>.</li>
+</ul>
+
+<h3>PrimeOS — desktop i gry, ale publiczny ISO zatrzymał się w 2022 r.</h3>
+<p><span class="tag">status: zamrożony dla zwykłych PC</span></p>
+<ul class="tight">
+<li><strong>Baza:</strong> PrimeOS 2.1.3, beta z lipca 2022 r., oparta na Androidzie 11. To ostatni oficjalny publiczny ISO dla zwykłego PC. PrimeOS 3.0 jest przeznaczony wyłącznie dla laptopów Primebook; „PrimeOS 3.0 ISO na każdy PC” z przypadkowych stron nie jest oficjalny.</li>
+<li><strong>Architektura i start:</strong> 64-bit x86_64, start/instalacja z USB, możliwy dual boot po przygotowaniu partycji. Interfejs ma pasek zadań, menu Start, wiele okien i mapowanie klawiszy do gier.</li>
+<li><strong>Wymagania praktyczne:</strong> 64-bit Intel/AMD, 2 GB RAM absolutne minimum w starszych opisach, praktycznie 4 GB lub więcej; pendrive 8 GB; co najmniej około 16 GB wolnej partycji. Grafika Intel/AMD bezpieczniejsza; bardzo nowe laptopy mogą mieć braki sterowników, bo build jest z 2022 r.</li>
+<li><strong>Google Play:</strong> historycznie dostępny w systemie, ale zgodność aplikacji i usług po latach nie jest gwarantowana.</li>
+<li><strong>Bezpieczeństwo:</strong> brak bieżących aktualizacji dla zwykłych PC. Traktować jak system testowy, nie bankowy.</li>
+<li><strong>Dla kogo:</strong> dla osób chcących zobaczyć desktopowy Android i gry na starszym laptopie, świadomych wieku systemu.</li>
+<li><strong>Oficjalnie:</strong> <a href="https://sourceforge.net/projects/primeos/">projekt PrimeOS na SourceForge</a> oraz <a href="https://forum.primebook.in/t/clarification-on-primeos-3-0-availability-for-general-pcs/379">wyjaśnienie o PrimeOS 3.0</a>.</li>
+</ul>
+</section>
+
+<section id="fydeos">
+<h2 class="sec"><span class="no">4.</span>FydeOS i ChromeOS Flex</h2>
+<h3>FydeOS — ChromiumOS z podsystemem Androida</h3>
+<p><span class="tag lav">aktywny, ale to nie czysty Android</span></p>
+<ul class="tight">
+<li><strong>Baza:</strong> FydeOS 23 oparty na platformie ChromiumOS r150; podsystem fyDroid podniesiono do Androida 13. Dostępność funkcji zależy od wariantu i sprzętu.</li>
+<li><strong>Architektura i warianty:</strong> x86_64; osobne warianty m.in. Intel Modern, Intel Slim i AMD Graphics. Trzeba dobrać właściwy obraz do procesora i grafiki. Starszy Intel Legacy nie jest już wspierany w bieżącej ofercie.</li>
+<li><strong>Wymagania praktyczne/oficjalne wskazówki:</strong> 2 GB RAM może wystarczyć do przeglądarki, do aplikacji Androida sensownie 4 GB lub więcej; pendrive USB 3.0 co najmniej 8 GB; do dual boot 64-bit UEFI, dysk GPT i wyraźnie więcej niż minimalne 10 GB wolnego miejsca. Podsystem Androida wymaga SSE4.2 oraz grafiki Intel lub AMD Radeon; dyskretna grafika NVIDIA nie jest oficjalnie wspierana.</li>
+<li><strong>Aplikacje:</strong> instalacja m.in. przez FydeOS Store; tryb deweloperski pozwala na sideload APK i inny sklep. Nie obiecywać identycznego działania jak certyfikowany Chromebook z Google Play.</li>
+<li><strong>Cena:</strong> podstawowy system jest bezpłatny, ale duże aktualizacje wersji mogą być płatne — według producenta 2,49 GBP za aktualizację główną. To więc „free z płatnymi major update”, nie wszystko za darmo na zawsze.</li>
+<li><strong>Dla kogo:</strong> najlepszy kandydat, gdy stary laptop ma działać jak lekki komputer do sieci, dokumentów i części aplikacji Androida.</li>
+<li><strong>Oficjalnie:</strong> <a href="https://fydeos.io/blog/release-note-v23/">FydeOS 23</a>, <a href="https://fydeos.io/help/knowledge-base/getting-started/application-support/running-android-apps/">aplikacje Androida w FydeOS</a>, <a href="https://fydeos.io/pricing/">cennik</a>.</li>
+</ul>
+<h3>ChromeOS Flex — ostrzeżenie</h3>
+<p>ChromeOS Flex potrafi ożywić starszy PC, ale <strong>nie daje ogólnego Google Play ani aplikacji Androida</strong> jak Chromebook. Oficjalne minimum to m.in. x86_64, 4 GB RAM, 16 GB pamięci i możliwość startu z USB; pełne wsparcie dotyczy certyfikowanych modeli. Jeżeli celem są aplikacje Androida, Flex nie rozwiązuje zadania. <a href="https://support.google.com/chromeosflex/answer/11542901">Oficjalne informacje Google</a>.</p>
+</section>
+
+<section id="waydroid">
+<h2 class="sec"><span class="no">5.</span>Waydroid — Android w kontenerze na Linuksie</h2>
+<p><span class="tag lav">dla użytkowników Linuksa</span></p>
+<ul class="tight">
+<li><strong>Jak działa:</strong> pełny Android w kontenerze LXC, współdzielący jądro Linuksa przez binder. Obraz domyślny oparty jest na LineageOS/Androidzie 13. Projekt wspiera ARM, ARM64, x86 i x86_64.</li>
+<li><strong>Wymagania praktyczne:</strong> zainstalowany Linux, sesja Wayland albo zagnieżdżony Wayland pod X11, jądro z binderem, praktycznie 4 GB RAM minimum i 8 GB wygodnie, kilka–kilkanaście GB dysku. Grafika Intel/AMD przez Mesa działa najlepiej; NVIDIA poza Tegrą i maszyny wirtualne mogą wymagać renderowania programowego.</li>
+<li><strong>Google Play:</strong> zależnie od obrazu VANILLA/FOSS/GAPPS; przy GAPPS może być potrzebna rejestracja urządzenia jako niecertyfikowanego. Aplikacje wyłącznie ARM mogą wymagać dodatkowej warstwy tłumaczącej.</li>
+<li><strong>Dla kogo:</strong> dla kogoś, kto już używa Linuksa i chce aplikacji Androida obok programów linuksowych, bez restartu komputera.</li>
+<li><strong>Oficjalnie:</strong> <a href="https://waydro.id/">strona projektu Waydroid</a>.</li>
+</ul>
+</section>
+
+<section id="historyczne">
+<h2 class="sec"><span class="no">6.</span>Phoenix OS i Remix OS — historia</h2>
+<p>Remix OS dla PC został wycofany przez Jide w lipcu 2017 r.; ostatnie publiczne wydania PC opierały się na Androidzie Marshmallow. Phoenix OS zatrzymał się na epoce Androida 7.1 w wersji 64-bit i 5.1 w 32-bit, a dziś nie ma wiarygodnego oficjalnego kanału pobierania. Kopie krążące po portalach są archiwami osób trzecich. Mogą zainteresować kolekcjonera retro, ale nie nadają się na bezpieczny system z kontem Google i bankiem. Nie podajemy tu linków do nieoficjalnych instalatorów.</p>
+</section>
+
+<section id="emulatory">
+<h2 class="sec"><span class="no">7.</span>Emulatory i środowiska na Windows</h2>
+<p class="sec-intro">Tu nie zmieniamy systemu startowego. Windows zostaje, a Android działa w programie. Większość jest bezpłatna w wersji podstawowej, ale „darmowy” często oznacza reklamy, promocje, własny sklep albo konto. Instalatory pobierać wyłącznie od producenta i uważać na dodatkowe oferty w kreatorze.</p>
+
+<h3>BlueStacks 5 — najbezpieczniejszy pierwszy wybór do gier</h3>
+<ul class="tight"><li><strong>Android:</strong> instancje m.in. Pie 64-bit i Android 13 beta; starsze Nougat/Android 11 mogą nie być dostępne dla nowych instancji w najnowszych buildach. Osobny BlueStacks Desktop/16 z Androidem 16 jest nowszą, cięższą linią.</li><li><strong>Wymagania:</strong> oficjalne minimum BlueStacks 5 to Intel/AMD, 4 GB RAM, 5 GB dysku, konto administratora i aktualne sterowniki; praktycznie Windows 10/11, 8 GB RAM, SSD i włączona wirtualizacja. BlueStacks 16 wymaga co najmniej 8 GB RAM, zalecane 12 GB i 10 GB dysku.</li><li><strong>Uwagi:</strong> darmowy z reklamami/promocjami; Google Play wymaga konta Google. Dobry do gier, mapowania klawiszy i wielu instancji.</li><li><a href="https://support.bluestacks.com/hc/en-us/articles/360055360872-All-you-need-to-know-about-BlueStacks-5">Oficjalne wsparcie BlueStacks</a>.</li></ul>
+
+<h3>LDPlayer — lekki LDPlayer 9 i nowszy LDPlayer 14 beta</h3>
+<ul class="tight"><li><strong>Android:</strong> LDPlayer 9 oparty na Androidzie 9 i obsługujący aplikacje 32/64-bit; LDPlayer 14 oparty na Androidzie 14, nadal oznaczany jako beta.</li><li><strong>Wymagania opublikowane dla LDPlayer 9:</strong> Intel/AMD x86/x86_64, DirectX 11 lub OpenGL 2.0, 2 GB RAM, aż 36 GB wolnego dysku i wirtualizacja VT-x/AMD-V. Zalecenia producenta są znacznie wyższe: i5-10500, 16 GB RAM, 100 GB dysku i GTX 1660 Ti. Dla gier praktyczne minimum to 8 GB RAM i SSD.</li><li><strong>Uwagi:</strong> darmowy, z promocjami; dobry do gier i wielu instancji. Hyper-V może obniżać wydajność przy ciężkiej pracy.</li><li><a href="https://www.ldplayer.net/">Oficjalna strona LDPlayer</a>.</li></ul>
+
+<h3>NoxPlayer — starsze wersje Androida i wiele instancji</h3>
+<ul class="tight"><li><strong>Android:</strong> instancje Android 5/7/9 w wariantach 32/64-bit; Android 9 był opisywany jako beta o wyższych wymaganiach i niższej zgodności niż starsze linie.</li><li><strong>Wymagania praktyczne:</strong> Windows 10/11, procesor Intel/AMD z wirtualizacją, co najmniej 4 GB RAM i 10 GB dysku, OpenGL 3.2 lub nowszy; wygodniej 8 GB RAM i SSD. Starsze minima 2 GB RAM nie są dobrą radą dla obecnych gier.</li><li><strong>Uwagi:</strong> darmowy z reklamami; podczas instalacji odrzucać niepotrzebne oferty. Pobieranie tylko od BigNox jest szczególnie ważne.</li><li><a href="https://support.bignox.com/en/multi/android-version">Oficjalne wsparcie NoxPlayer</a>.</li></ul>
+
+<h3>MEmu — gry, automatyzacja i Android 12</h3>
+<ul class="tight"><li><strong>Android:</strong> instancje m.in. 7.1, 9 i 12 zależnie od wersji.</li><li><strong>Wymagania:</strong> producent podaje m.in. Windows 7 lub nowszy, dwurdzeniowy Intel/AMD, wirtualizację, 2 GB RAM albo 4 GB dla systemu 64-bit, 5 GB dysku oraz DirectX 11/OpenGL 2.0. Praktycznie Windows 10/11, 8 GB RAM, SSD i 10 GB wolnego miejsca.</li><li><strong>Uwagi:</strong> oficjalnie darmowe oprogramowanie mogące zawierać reklamy; mocne strony to wiele instancji i funkcje automatyzacji. Konto Google potrzebne do Play.</li><li><a href="https://www.memuplay.com">Oficjalna strona MEmu</a>.</li></ul>
+
+<h3>MuMu Player — nowszy Android 15 i 12</h3>
+<ul class="tight"><li><strong>Android:</strong> instancje Android 15 i Android 12; na Androidzie 15 aplikacje ARM32 nie są obsługiwane.</li><li><strong>Wymagania producenta:</strong> Windows 7 lub nowszy, DirectX 11/OpenGL 4.x, co najmniej czterordzeniowy i5-7500 lub lepszy z VT, 4 GB RAM, grafika klasy GTX 950 dla wymagających gier, 2 GB na dysku instalacji i 1,5 GB na dysku systemowym. Praktycznie 8–16 GB RAM i SSD.</li><li><strong>Uwagi:</strong> wersja Windows jest darmowa; wersja macOS jest subskrypcyjna po okresie próbnym. Dobry wybór, gdy gra wymaga nowszego Androida.</li><li><a href="https://www.mumuplayer.com/blog/best-android-emulator.html">Oficjalna strona MuMu Player</a>.</li></ul>
+
+<h3>GameLoop — wyspecjalizowany w grach Tencent</h3>
+<ul class="tight"><li><strong>Android:</strong> producent nie eksponuje jednej prostej wersji bazowej dla wszystkich gier; środowisko jest dostrajane pod tytuły, a starszy silnik Android 7 może pojawiać się jako opcja zgodności.</li><li><strong>Wymagania:</strong> oficjalne strony gier podają m.in. Windows 8.1/10 64-bit, i3-8300, GTX 1050, 8 GB RAM i 1 GB miejsca; zalecane 16 GB RAM. W praktyce zostawić co najmniej 15–30 GB na gry i aktualizacje oraz włączyć wirtualizację.</li><li><strong>Uwagi:</strong> darmowy, nastawiony na gry takie jak PUBG Mobile i Call of Duty Mobile; konto i promocje mogą być wymagane przez gry/sklep. Mniej uniwersalny jako „tablet w oknie”.</li><li><a href="https://www.gameloop.com/">Oficjalna strona GameLoop</a>.</li></ul>
+
+<h3>Google Play Games na PC — oficjalnie, ale tylko gry</h3>
+<ul class="tight"><li><strong>Zakres:</strong> katalog gier Google Play przystosowanych do PC, synchronizacja postępu i konto Google. To nie jest pełny sklep z dowolnymi aplikacjami ani dowolny APK.</li><li><strong>Wymagania Google:</strong> Windows 10 w wersji 2004 lub nowszy, SSD z 10 GB wolnego miejsca, 8 GB RAM, Intel UHD Graphics 630 lub porównywalna, 4 fizyczne rdzenie CPU, konto administratora i włączona wirtualizacja; zalecane 8 wątków logicznych i grafika klasy GeForce MX450.</li><li><strong>Uwagi:</strong> klient darmowy, gry mogą być płatne lub mieć mikropłatności. Najczystsza opcja, jeżeli potrzebna gra jest w katalogu.</li><li><a href="https://play.google.com/googleplaygames?hl=en_CA">Oficjalna strona Google Play Games</a> i <a href="https://support.google.com/googleplaygamesonpc/answer/11358071">wymagania Google</a>.</li></ul>
+
+<h3>Android Studio Emulator — do testów, także Android 17</h3>
+<ul class="tight"><li><strong>Android:</strong> oficjalne obrazy wielu wersji, w tym Android 17 dla wirtualnych urządzeń. To narzędzie deweloperskie, nie sklepowy emulator do gier.</li><li><strong>Wymagania Google:</strong> dla samego Studio co najmniej 8 GB RAM i 8 GB dysku; Studio z emulatorem co najmniej 16 GB RAM i 16 GB dysku, 64-bit Windows 10 lub nowszy, wirtualizacja i odpowiednia grafika. Zalecane 32 GB RAM i SSD z co najmniej 32 GB wolnego miejsca. Na Windows używać Windows Hypervisor Platform; stare HAXM/AEHD odchodzą do historii.</li><li><strong>Uwagi:</strong> darmowy, bez reklam, ale ciężki i wymagający nauki. Obrazy z Google Play zależą od wybranego obrazu systemowego; aplikacje bankowe i DRM nadal mogą odmawiać pracy.</li><li><a href="https://developer.Android.com/studio/run/emulator.html">Oficjalna dokumentacja emulatora</a>.</li></ul>
+
+<h3>Genymotion Desktop — personal/free, ale z ograniczeniami</h3>
+<ul class="tight"><li><strong>Licencja:</strong> darmowa wyłącznie do użytku osobistego, bez wsparcia i z wyłączonymi wybranymi funkcjami; praca komercyjna wymaga płatnej licencji. Konto Genymotion i internet są wymagane.</li><li><strong>Wymagania:</strong> Windows 11 x86_64, Intel Core i5 6. generacji lub AMD Ryzen, wirtualizacja VT-x/AMD-V, 16 GB RAM, grafika OpenGL 3.3, około 250–300 MB na program i co najmniej 1–2 GB na urządzenie wirtualne. Windows 10 nie jest już oficjalnie wspierany.</li><li><strong>Uwagi:</strong> dobry do testowania urządzeń, słabszy jako darmowy emulator gier. Najnowsze obrazy Androida mogą wymagać płatnej licencji.</li><li><a href="https://support.genymotion.com/hc/en-us/articles/360005432518-What-are-Genymotion-Desktop-requirements">Oficjalne wymagania Genymotion</a>.</li></ul>
+
+<div class="panel"><h3>Windows Subsystem for Android — już historia</h3><p>Microsoft zakończył dystrybucję Windows Subsystem for Android i Amazon Appstore w Microsoft Store 5 marca 2025 r. Stara instalacja może jeszcze działać, ale nowa oficjalna instalacja nie jest dostępna. Nie polecamy przypadkowych „instalatorów WSA” z internetu. <a href="https://support.microsoft.com/en-US/Windows/Apps/MobileApps/install-mobile-apps-and-the-amazon-appstore-on-windows">Komunikat Microsoftu</a>.</p></div>
+</section>
+
+<section id="porownanie">
+<h2 class="sec"><span class="no">8.</span>Tabela porównawcza</h2>
+<div class="tablewrap"><table>
+<caption>Najważniejsze różnice w pigułce. „Android” oznacza bazę publicznego wydania, nie obietnicę aktualizacji.</caption>
+<thead><tr><th scope="col">Rozwiązanie</th><th scope="col">Rodzaj</th><th scope="col">Android / baza</th><th scope="col">Status</th><th scope="col">Najlepsze do</th></tr></thead>
+<tbody>
+<tr><th scope="row">Android-x86</th><td>natywny</td><td>9.0-r2 / 8.1-r6</td><td>legacy</td><td>eksperymenty, stary sprzęt</td></tr>
+<tr><th scope="row">Bliss OS</th><td>natywny</td><td>archiwum do Androida 13</td><td>publiczne ISO wstrzymane</td><td>testy dla cierpliwych</td></tr>
+<tr><th scope="row">PrimeOS</th><td>natywny</td><td>2.1.3 / Android 11</td><td>zamrożony dla PC</td><td>desktop i starsze gry</td></tr>
+<tr><th scope="row">FydeOS</th><td>ChromiumOS</td><td>podsystem Android 13</td><td>aktywny</td><td>lekki laptop do sieci</td></tr>
+<tr><th scope="row">Waydroid</th><td>kontener Linux</td><td>LineageOS / Android 13</td><td>aktywny projekt</td><td>aplikacje obok Linuksa</td></tr>
+<tr><th scope="row">BlueStacks 5</th><td>emulator Windows</td><td>do Androida 13 beta</td><td>aktywny</td><td>gry, pierwszy wybór</td></tr>
+<tr><th scope="row">LDPlayer</th><td>emulator Windows</td><td>9 lub 14 beta</td><td>aktywny</td><td>gry, wiele instancji</td></tr>
+<tr><th scope="row">MuMu Player</th><td>emulator Windows</td><td>15 i 12</td><td>aktywny</td><td>nowsze gry</td></tr>
+<tr><th scope="row">Google Play Games</th><td>środowisko Google</td><td>katalog gier</td><td>aktywny</td><td>oficjalne gry PC</td></tr>
+<tr><th scope="row">Android Studio</th><td>emulator deweloperski</td><td>także Android 17</td><td>aktywny</td><td>testy i nauka</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="wybor">
+<h2 class="sec"><span class="no">9.</span>Co wybrać?</h2>
+<div class="grid2">
+<div class="panel"><h3>Stary laptop</h3><p>Najpierw sprawdzić FydeOS z pendrive’a, jeżeli grafika i procesor pasują do wariantu. Android-x86 lub PrimeOS tylko jako eksperyment i bez wrażliwych kont. Przy 2 GB RAM cudów nie będzie.</p></div>
+<div class="panel"><h3>Zwykły PC z Windows</h3><p>Nie ruszać partycji. Zainstalować jeden emulator, włączyć wirtualizację i sprawdzić konkretną aplikację. BlueStacks 5 jest dobrym startem, MuMu gdy potrzeba nowszego Androida.</p></div>
+<div class="panel"><h3>Gry</h3><p>Jeżeli gra jest w Google Play Games na PC, zacząć tam. Dla PUBG Mobile i tytułów Tencent rozważyć GameLoop. Dla szerokiej zgodności BlueStacks, LDPlayer albo MuMu. Sprawdzić regulamin gry — automatyzacja i makra mogą grozić banem.</p></div>
+<div class="panel"><h3>Testy i nauka</h3><p>Android Studio Emulator daje oficjalne obrazy i Androida 17, ale wymaga mocnego PC. Genymotion Personal ma sens do testów osobistych, Waydroid dla użytkownika Linuksa.</p></div>
+</div>
+<p><strong class="hl">Banki, płatności i DRM:</strong> aplikacje bankowe, Netflix w wysokiej jakości, gry z silnym antycheatem i programy sprawdzające integralność urządzenia często wykrywają emulator, brak certyfikacji, root albo nietypowy system. Brak działania nie zawsze da się „naprawić” ustawieniem.</p>
+</section>
+
+<section id="checklista">
+<h2 class="sec"><span class="no">10.</span>Checklista przed instalacją</h2>
+<ol class="tight">
+<li>Zrób kopię ważnych plików. Przy instalacji natywnej kopia ma być poza dyskiem, który będziesz dzielić.</li>
+<li>Sprawdź model procesora, RAM, grafikę, UEFI czy Legacy BIOS oraz czy wirtualizacja VT-x/AMD-V jest włączona.</li>
+<li>Pobieraj wyłącznie ze strony producenta lub projektu. Unikaj „Android 17 ISO”, „PrimeOS 3.0 na PC” i portali z instalatorami.</li>
+<li>Przy systemie natywnym najpierw uruchom wersję live z USB i sprawdź Wi-Fi, dźwięk, grafikę, uśpienie, dotyk i klawiaturę.</li>
+<li>Secure Boot wyłączaj tylko, gdy dokumentacja tego wymaga, i zapisz pierwotne ustawienia BIOS/UEFI.</li>
+<li>Nie loguj się głównym kontem Google ani bankiem do starego, nieaktualizowanego systemu.</li>
+<li>Przy emulatorze zostaw miejsce na gry i aktualizacje; minimum producenta nie obejmuje biblioteki gier.</li>
+<li>Po instalacji zaktualizuj sterowniki grafiki i sam emulator, a niepotrzebne oferty/reklamy wyłącz w ustawieniach.</li>
+</ol>
+</section>
+
+<section id="zrodla">
+<h2 class="sec"><span class="no">11.</span>Źródła i oficjalne linki</h2>
+<p class="sec-intro">Linki sprawdzono 10 grudnia 2026 r. Strony producentów mogą zmieniać wersje i wymagania, więc przed pobraniem warto przeczytać bieżącą stronę wydania.</p>
+<ul class="sources">
+<li>Android Developers — <a href="https://developer.android.com/blog/posts/android-17-is-here">Android 17</a>.</li>
+<li>Android-x86 — <a href="https://www.android-x86.org/releases.html">wydania</a>.</li>
+<li>Bliss OS — <a href="https://blissos.org/status.html">status</a>, <a href="https://blissos.org/download.html">pobieranie</a>.</li>
+<li>PrimeOS — <a href="https://sourceforge.net/projects/primeos/">SourceForge</a>, <a href="https://forum.primebook.in/t/clarification-on-primeos-3-0-availability-for-general-pcs/379">PrimeOS 3.0 tylko Primebook</a>.</li>
+<li>FydeOS — <a href="https://fydeos.io/blog/release-note-v23/">wersja 23</a>, <a href="https://fydeos.io/help/knowledge-base/getting-started/application-support/running-android-apps/">aplikacje Androida</a>, <a href="https://fydeos.io/pricing/">cennik</a>.</li>
+<li>Google — <a href="https://support.google.com/chromeosflex/answer/11542901">ChromeOS Flex</a>, <a href="https://support.google.com/googleplaygamesonpc/answer/11358071">Google Play Games: wymagania</a>, <a href="https://developer.Android.com/studio/run/emulator.html">Android Emulator</a>.</li>
+<li>Waydroid — <a href="https://waydro.id/">projekt</a>.</li>
+<li>Emulatory — <a href="https://support.bluestacks.com/hc/en-us/articles/360055360872-All-you-need-to-know-about-BlueStacks-5">BlueStacks</a>, <a href="https://www.ldplayer.net/">LDPlayer</a>, <a href="https://support.bignox.com/en/multi/android-version">NoxPlayer</a>, <a href="https://www.memuplay.com">MEmu</a>, <a href="https://www.mumuplayer.com/blog/best-android-emulator.html">MuMu Player</a>, <a href="https://www.gameloop.com/">GameLoop</a>, <a href="https://support.genymotion.com/hc/en-us/articles/360005432518-What-are-Genymotion-Desktop-requirements">Genymotion</a>.</li>
+<li>Microsoft — <a href="https://support.microsoft.com/en-US/Windows/Apps/MobileApps/install-mobile-apps-and-the-amazon-appstore-on-windows">koniec dystrybucji WSA</a>.</li>
+</ul>
+</section>
+</main>
+<footer>Szymon-art · Komputery · Android na PC i emulatory na Windows. Informacje sprawdzone 10 grudnia 2026 r.</footer>
+</div>
+</body>
+</html>

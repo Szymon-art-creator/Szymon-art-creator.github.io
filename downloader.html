@@ -4,17 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Franek Downloader — pobieranie i konwersja własnych plików audio i wideo w przeglądarce.">
-<title>Franek Downloader — Szymon-Art</title>
-<link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://szymon-art-creator.github.io/downloader.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Szymon-art">
+<meta property="og:title" content="Franek Downloader — Szymon-art">
+<meta property="og:description" content="Franek Downloader — pobieranie i konwersja własnych plików audio i wideo w przeglądarce.">
+<meta property="og:url" content="https://szymon-art-creator.github.io/downloader.html">
+<meta property="og:image" content="https://szymon-art-creator.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Szymon-art — muzyka, kino, retro, tajemnice i komputery">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Franek Downloader — Szymon-art">
+<meta name="twitter:description" content="Franek Downloader — pobieranie i konwersja własnych plików audio i wideo w przeglądarce.">
+<meta name="twitter:image" content="https://szymon-art-creator.github.io/og-image.jpg">
+<title>Franek Downloader — Szymon-art</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#100e18;color:#eee7fa;font:16px/1.6 Arial,sans-serif}main{max-width:760px;margin:40px auto;padding:0 20px}a{color:#d6b8ff}h1{font-size:clamp(29px,6vw,48px);margin:10px 0;color:#e5d2ff}p{color:#d5cbdf}.panel{background:#21192d;border:1px solid #68527e;border-radius:12px;padding:clamp(16px,4vw,26px);margin-top:22px}label{display:block;font-weight:700;margin:16px 0 7px}input,select,button{font:inherit;border-radius:6px;padding:12px;width:100%}input,select{background:#100e18;color:#fff;border:1px solid #80699d}input[type=file]{padding:10px}button{background:#a88bdf;color:#161020;font-weight:800;border:0;margin-top:16px;cursor:pointer}button:hover{background:#c9b5ef}button:disabled{opacity:.55;cursor:not-allowed}.note{font-size:13px;color:#c7bbd4}.status{margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere}.status a{display:inline-block;margin-top:8px}.back{font-size:14px;text-decoration:none}progress{width:100%;height:18px;margin-top:12px;accent-color:#ad91e1}#cancel{background:#42334e;color:#f2e9ff;border:1px solid #816c9c;margin-top:10px}[hidden]{display:none!important}.hint{border-left:3px solid #a88bdf;padding-left:12px}.or{text-align:center;color:#c9b5e6;margin:14px 0 0}
+*{box-sizing:border-box}body{margin:0;background:#f0ebdd;color:#17191c;font:16px/1.6 Arial,sans-serif}main{max-width:760px;margin:40px auto;padding:0 20px}a{color:#b12f28}h1{font-size:clamp(29px,6vw,48px);margin:10px 0;color:#e6dfd0}p{color:#5d5b55}.panel{background:#ffffff;border:1px solid #c8c2b4;border-radius:12px;padding:clamp(16px,4vw,26px);margin-top:22px}label{display:block;font-weight:700;margin:16px 0 7px}input,select,button{font:inherit;border-radius:6px;padding:12px;width:100%}input,select{background:#f0ebdd;color:#fff;border:1px solid #8a8271}input[type=file]{padding:10px}button{background:#b12f28;color:#e6dfd0;font-weight:800;border:0;margin-top:16px;cursor:pointer}button:hover{background:#b12f28}button:disabled{opacity:.55;cursor:not-allowed}.note{font-size:13px;color:#5d5b55}.status{margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere}.status a{display:inline-block;margin-top:8px}.back{font-size:14px;text-decoration:none}progress{width:100%;height:18px;margin-top:12px;accent-color:#e6b83b}#cancel{background:#c8c2b4;color:#f2e9ff;border:1px solid #816c9c;margin-top:10px}[hidden]{display:none!important}.hint{border-left:3px solid #b12f28;padding-left:12px}.or{text-align:center;color:#c9b5e6;margin:14px 0 0}
+</style>
+<style>/* Szymon-art (GitHub) palette override */
+body{font-family:Arial,sans-serif}
+h1,h2,h3{font-family:Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.5px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #16777f;outline-offset:3px}
+::selection{background:#e6b83b;color:#17191c}
 </style>
 </head>
 <body><main>
-<a class="back" href="index.html">← Szymon-Art</a>
+<a class="back" href="index.html">← Szymon-art</a>
 <h1>🎸 FRANEK DOWNLOADER</h1>
 <p>Wybierz plik lub wklej link do obsługiwanego serwisu, wskaż format i kliknij <strong>POBIERZ / KONWERTUJ</strong>. Bez instalowania programu.</p>
-
+<p><a href="https://aplmate.com/#google_vignette" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 18px;border:1px solid #b12f28;border-radius:8px;background:#ffffff;color:#e6dfd0;font-weight:700;text-decoration:none">🎵 Otwórz APLMate ↗</a></p>
 <div class="panel">
 <form id="download-form">
 <label for="file">Plik z komputera (najpewniejsza opcja)</label>
@@ -71,27 +93,11 @@ function download(blob,name){if(downloadUrl)URL.revokeObjectURL(downloadUrl);dow
 async function loadEngine(){
  if(ffmpeg)return ffmpeg;
  show('Ładuję lokalny silnik FFmpeg…');
- if(!window.FFmpegWASM?.FFmpeg)throw Error('Brakuje biblioteki ffmpeg/ffmpeg.js na Szymon-Art.');
+ if(!window.FFmpegWASM?.FFmpeg)throw Error('Brakuje ffmpeg/ffmpeg.js. Uruchom najpierw PRZYGOTUJ-FRANKA.cmd.');
  const f=new window.FFmpegWASM.FFmpeg();
  f.on('log',({type,message})=>logLine('['+(type||'log')+'] '+(message||'')));
  f.on('progress',({progress:p})=>{if(Number.isFinite(p)&&p>=0){progress.hidden=false;progress.max=100;progress.value=Math.min(100,Math.round(p*100));show('Konwersja: '+Math.min(100,Math.round(p*100))+'% (orientacyjnie)…')}});
- // Kod silnika jest na GitHub Pages; duży plik WASM pozostaje na Drugim Dnie (Surge).
- const coreURL=new URL('./ffmpeg/ffmpeg-core.js',location.href).href;
- const partNames=['ffmpeg-core.part1','ffmpeg-core.part2'];
- let wasmBlobURL=null;
- try{
-   const chunks=[];
-   for(let i=0;i<partNames.length;i++){
-     show('Ładuję silnik FFmpeg — część '+(i+1)+' z '+partNames.length+'…');
-     const response=await fetch(new URL('./ffmpeg/'+partNames[i],location.href),{cache:'force-cache'});
-     if(!response.ok)throw Error('Nie udało się pobrać '+partNames[i]+' (HTTP '+response.status+').');
-     chunks.push(await response.arrayBuffer());
-   }
-   wasmBlobURL=URL.createObjectURL(new Blob(chunks,{type:'application/wasm'}));
-   show('Uruchamiam FFmpeg…');
-   await f.load({coreURL,wasmURL:wasmBlobURL});
- }catch(e){try{f.terminate()}catch{}throw Error('Nie udało się załadować FFmpeg: '+(e?.message||String(e)))}
- finally{if(wasmBlobURL)URL.revokeObjectURL(wasmBlobURL)}
+ await f.load({coreURL:new URL('./ffmpeg/ffmpeg-core.js',location.href).href,wasmURL:new URL('./ffmpeg/ffmpeg-core.wasm',location.href).href});
  ffmpeg=f;return f;
 }
 cancel.addEventListener('click',()=>{stopped=true;controller?.abort();if(ffmpeg){try{ffmpeg.terminate()}catch{}ffmpeg=null}show('Anulowano.');ready()});
