@@ -73,3 +73,5 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [iphone-przelicznik-walut.html](https://szymon-art-creator.github.io/iphone-przelicznik-walut.html)
 - [iphone-rowne-ksztalty.html](https://szymon-art-creator.github.io/iphone-rowne-ksztalty.html)
 - [iphone-zoom-suwakiem.html](https://szymon-art-creator.github.io/iphone-zoom-suwakiem.html)
+- [iphone-znaleziony.html](https://szymon-art-creator.github.io/iphone-znaleziony.html)
+- [iphone-ekosystem-apple.html](https://szymon-art-creator.github.io/iphone-ekosystem-apple.html)
