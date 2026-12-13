@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jak działa strona internetowa, po ludzku: HTML to gotowa kartka, CSS jej ubranie, JavaScript ruch w przeglądarce, PHP kucharz gotujący stronę na miejscu, a MySQL spiżarnia z danymi. Allegro, Facebook, formularz Kontakt i Downloader bez technicznego żargonu.">
+<link href="https://szymon-art-creator.github.io/jak-dziala-strona-internetowa.html" rel="canonical">
+<meta content="website" property="og:type">
+<meta content="pl_PL" property="og:locale">
+<meta content="Szymon-art" property="og:site_name">
+<meta content="Jak działa strona internetowa: HTML, PHP, JavaScript i MySQL — Szymon-art" property="og:title">
+<meta content="Jak działa strona internetowa, po ludzku: HTML to gotowa kartka, CSS jej ubranie, JavaScript ruch w przeglądarce, PHP kucharz gotujący stronę na miejscu, a MySQL spiżarnia z danymi. Allegro, Facebook, formularz Kontakt i Downloader bez technicznego żargonu." property="og:description">
+<meta content="https://szymon-art-creator.github.io/jak-dziala-strona-internetowa.html" property="og:url">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="Szymon-art — muzyka, kino, retro, tajemnice i komputery" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="https://szymon-art-creator.github.io/og-image.jpg" name="twitter:image">
+<meta content="Jak działa strona internetowa: HTML, PHP, JavaScript i MySQL — Szymon-art" name="twitter:title">
+<meta content="Jak działa strona internetowa, po ludzku: HTML to gotowa kartka, CSS jej ubranie, JavaScript ruch w przeglądarce, PHP kucharz gotujący stronę na miejscu, a MySQL spiżarnia z danymi. Allegro, Facebook, formularz Kontakt i Downloader bez technicznego żargonu." name="twitter:description">
+<link href="favicon.ico" rel="icon" sizes="any">
+<link href="favicon.png" rel="icon" type="image/png">
+<title>Jak działa strona internetowa: HTML, PHP, JavaScript i MySQL — Szymon-art</title>
+<style>
+:root{color-scheme:light;--bg:#f0ebdd;--bg2:#e6dfd0;--panel:#fffdf6;--line:#c8c2b4;--text:#17191c;--muted:#5d5b55;--accent:#b12f28;--gold:#8a6408;--th:#e6dfd0;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 340px);color:var(--text);font-family:Verdana,Geneva,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.65}
+a{color:var(--accent)}a:hover,a:focus{color:var(--gold)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 48px}
+.backlink{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--muted);text-decoration:none;font-size:.92rem}
+.backlink:hover{color:var(--gold)}
+header.hero{padding:10px 0 8px}
+.kicker{margin:0 0 6px;color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{margin:0 0 12px;font-size:2.15rem;line-height:1.2;font-weight:800}h1 .accent{color:var(--accent)}
+.lede{margin:0;max-width:46em;color:var(--muted);font-size:1.06rem}.lede strong{color:var(--text)}
+nav.toc{margin:26px 0 8px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+nav.toc h2{margin:0 0 10px;font-size:1rem;color:var(--gold)}
+nav.toc ol{margin:0;padding-left:1.3em;columns:2;column-gap:34px}
+nav.toc li{margin:0 0 6px;break-inside:avoid}nav.toc a{text-decoration:none}nav.toc a:hover{text-decoration:underline}
+section{margin-top:38px}
+h2.sec{margin:0 0 10px;font-size:1.5rem;line-height:1.25;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{margin:22px 0 6px;font-size:1.13rem;color:var(--accent)}
+p{margin:0 0 12px;max-width:48em}
+.panel{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.panel p{margin:0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--th);color:var(--text)}
+tbody th{color:var(--accent);white-space:nowrap}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media (max-width:640px){nav.toc ol{columns:1}h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="index.html">← Strona główna</a>
+<main>
+
+<header class="hero">
+<p class="kicker">Komputery · po ludzku</p>
+<h1>Jak działa strona internetowa: <span class="accent">HTML, PHP, JavaScript i MySQL</span></h1>
+<p class="lede">Bez technicznego żargonu. Wyobraź sobie kuchnię: <strong>HTML to gotowa kartka</strong>, CSS to jej ubranie, JavaScript to ruch na stronie, PHP to kucharz, a MySQL to jego spiżarnia.</p>
+</header>
+<nav class="toc" aria-label="Spis treści"><h2>Na tej stronie</h2><ol>
+<li><a href="#html">HTML — gotowa kartka</a></li>
+<li><a href="#css">CSS — ubranie kartki</a></li>
+<li><a href="#javascript">JavaScript — ruch na stronie</a></li>
+<li><a href="#php">PHP — kucharz</a></li>
+<li><a href="#mysql">MySQL — spiżarnia</a></li>
+<li><a href="#portale">Allegro, Facebook i bank</a></li>
+<li><a href="#pozyczona">Pożyczona kuchnia</a></li>
+<li><a href="#tabela">Tabelka w pigułce</a></li>
+<li><a href="#czy">Czy moja strona tego potrzebuje?</a></li>
+</ol></nav>
+
+<section id="html"><h2 class="sec">HTML — gotowa kartka</h2>
+<p>HTML to gotowa kartka. Wpisujesz adres, a przeglądarka dostaje dokładnie tę samą stronę co wszyscy inni goście: ten sam tekst, te same nagłówki, te same linki.</p>
+<p>Na kartce jest napisane, co jest tytułem, co akapitem, co listą, a co odnośnikiem do innej podstrony. HTML nie pamięta, kim jesteś, i nie zmienia się sam z siebie. Żeby coś na takiej stronie zmienić, ktoś musi poprawić samą kartkę, czyli plik.</p>
+<p>Tak działają zwykłe strony-wizytówki, blogi i ta strona. Dlatego są szybkie i mogą stać za darmo: nie trzeba żadnej kuchni, wystarczy półka z gotowymi kartkami.</p></section>
+
+<section id="css"><h2 class="sec">CSS — ubranie kartki</h2>
+<p>CSS odpowiada za wygląd, czyli ubranie kartki: kolory, wielkość liter, odstępy, układ na telefonie i na dużym ekranie.</p>
+<p>Ta sama treść w HTML może wyglądać jak urzędowy formularz albo jak plakat punkowego koncertu. Zmiana ubrania nie zmienia tego, co jest napisane na kartce. Dlatego dwie strony z tą samą treścią mogą wyglądać zupełnie inaczej, na przykład ciemno-fioletowo albo jak papier z czerwonym i złotym nadrukiem.</p></section>
+
+<section id="javascript"><h2 class="sec">JavaScript — ruch na stronie</h2>
+<p>JavaScript to ruch na stronie. Działa u Ciebie, w przeglądarce, już po wczytaniu kartki: menu się rozwija, wyszukiwarka na stronie głównej podpowiada podstrony, licznik odwiedzin się kręci, a po kliknięciu coś się pokazuje albo znika bez przeładowywania całej strony.</p>
+<div class="panel"><p><strong>Uwaga, częsta pomyłka:</strong> JavaScript to nie Java. Nazwy są podobne, ale to dwa różne języki, jak krzesło i krzesło elektryczne. Na zwykłych stronach internetowych spotkasz JavaScript, a nie Javę.</p></div>
+<p>JavaScript nie potrzebuje kucharza. Przeglądarka sama wykonuje jego polecenia na Twoim telefonie albo komputerze.</p></section>
+
+<section id="php"><h2 class="sec">PHP — kucharz</h2>
+<p>PHP to kucharz, który gotuje stronę na miejscu, za każdym razem od nowa. Zamiast gotowej kartki serwer, czyli komputer trzymający stronę, składa ją w chwili, gdy o nią prosisz.</p>
+<p>Dzięki temu każdy może dostać inną wersję: ze swoim imieniem, swoim koszykiem zakupów albo swoimi powiadomieniami. Kucharz bierze składniki, dokłada dane konkretnej osoby i dopiero wtedy podaje gotową kartkę, czyli HTML, do Twojej przeglądarki.</p>
+<p>PHP to tylko jeden z języków, w których pisze się takich kucharzy. Duże portale często używają innych, większych systemów, ale zasada jest ta sama.</p></section>
+
+<section id="mysql"><h2 class="sec">MySQL — spiżarnia kucharza</h2>
+<p>MySQL to spiżarnia kucharza. Tam trzyma dane w uporządkowanych półkach: użytkowników, zamówienia, wpisy, komentarze i ceny.</p>
+<p>Bez spiżarni kucharz nie pamiętałby, kto co kupił, kto ma jakie konto i co napisał wczoraj. MySQL to jedna z baz danych, czyli jeden z rodzajów takich spiżarni. Są też inne, ale zasada działania jest podobna.</p>
+<p>Zwykła kartka HTML spiżarni nie potrzebuje, bo nic nie pamięta o gościach. Każdy widzi to samo, więc nie ma czego zapisywać.</p></section>
+
+<section id="portale"><h2 class="sec">Allegro, Facebook i bank</h2>
+<p>Allegro, Facebook i bank internetowy to nie gotowe kartki. To wielkie kuchnie ze spiżarniami. Strona robi się osobno dla Ciebie: Twoje konto, Twoje zakupy, Twoi znajomi, Twoje saldo.</p>
+<p>To, co widzisz na ekranie, to i tak HTML ubrany w CSS i poruszany JavaScriptem. Różnica jest w tym, skąd ta kartka się wzięła: nie leżała gotowa na półce, tylko kucharz złożył ją przed chwilą specjalnie dla Ciebie.</p></section>
+
+<section id="pozyczona"><h2 class="sec">Pożyczona kuchnia</h2>
+<p>Strona z gotowych kartek też czasem potrzebuje kucharza, na przykład żeby wysłać wiadomość z formularza. Wtedy może pożyczyć cudzą kuchnię, zamiast stawiać własną.</p>
+<h3>Formularz Kontakt</h3>
+<p>Formularz na podstronie Kontakt sam z siebie niczego nie wysyła, bo to tylko kartka. Po kliknięciu przycisku wiadomość leci do Google Apps Script, czyli małej pożyczonej kuchni Google, która robi robotę i przesyła wiadomość dalej jako e-mail.</p>
+<h3>Downloader</h3>
+<p>Downloader działa w dwóch miejscach naraz. Część pracy, na przykład prostą konwersję pliku, robi JavaScript w Twojej przeglądarce. Trudniejsze pobrania z serwisów internetowych wykonuje osobny serwer na Renderze, czyli kolejna pożyczona kuchnia.</p>
+<p>Sama strona dalej jest HTML. Tylko w razie potrzeby dzwoni do cudzej kuchni i prosi o pomoc.</p></section>
+
+<section id="tabela"><h2 class="sec">Tabelka w pigułce</h2>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Nazwa</th><th scope="col">Po ludzku</th><th scope="col">Gdzie działa</th><th scope="col">Do czego służy</th></tr></thead>
+<tbody>
+<tr><th scope="row">HTML</th><td>Gotowa kartka</td><td>Przeglądarka pokazuje ją tak, jak leży na serwerze</td><td>Treść: teksty, nagłówki, linki, zdjęcia</td></tr>
+<tr><th scope="row">CSS</th><td>Ubranie kartki</td><td>W przeglądarce</td><td>Wygląd: kolory, układ, wielkość liter</td></tr>
+<tr><th scope="row">JavaScript</th><td>Ruch na stronie (to nie Java)</td><td>W przeglądarce, na Twoim urządzeniu</td><td>Menu, wyszukiwarka, liczniki, reakcje na kliknięcia</td></tr>
+<tr><th scope="row">PHP</th><td>Kucharz</td><td>Na serwerze, przed wysłaniem strony</td><td>Składa stronę osobno dla każdego gościa</td></tr>
+<tr><th scope="row">MySQL</th><td>Spiżarnia kucharza</td><td>Na serwerze</td><td>Pamięta dane: konta, zamówienia, wpisy</td></tr>
+</tbody></table></div></section>
+
+<section id="czy"><h2 class="sec">Czy moja strona tego potrzebuje?</h2>
+<p>Jeśli strona tylko pokazuje treści, na przykład artykuły, zdjęcia i linki, wystarczą gotowe kartki HTML z ubraniem CSS i odrobiną ruchu JavaScript. Takie strony są szybkie, tanie w utrzymaniu i trudne do zepsucia.</p>
+<p>Kucharz i spiżarnia przydają się dopiero, gdy strona ma pamiętać gości: konta użytkowników, sklep z koszykiem, komentarze zapisywane na stronie albo panel, w którym sam dodajesz wpisy. To wygoda, ale też koszt, aktualizacje i pilnowanie bezpieczeństwa, bo kuchnię trzeba sprzątać i zamykać na klucz.</p>
+<p>A gdy potrzeba tylko jednej małej usługi, na przykład formularza kontaktowego, zwykle wystarczy pożyczona kuchnia. Nie trzeba stawiać własnej restauracji, żeby ktoś raz na jakiś czas wysłał Ci wiadomość.</p>
+<div class="panel"><p><strong>W jednym zdaniu:</strong> HTML to kartka, CSS to jej ubranie, JavaScript to ruch, PHP to kucharz, a MySQL to jego spiżarnia.</p></div>
+</section>
+
+</main>
+<footer><p><a href="index.html">← Wróć na stronę główną Szymon-art</a></p></footer>
+</div>
+</body>
+</html>

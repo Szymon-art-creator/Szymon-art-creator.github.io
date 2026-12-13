@@ -75,3 +75,4 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [iphone-zoom-suwakiem.html](https://szymon-art-creator.github.io/iphone-zoom-suwakiem.html)
 - [iphone-znaleziony.html](https://szymon-art-creator.github.io/iphone-znaleziony.html)
 - [iphone-ekosystem-apple.html](https://szymon-art-creator.github.io/iphone-ekosystem-apple.html)
+- [jak-dziala-strona-internetowa.html](https://szymon-art-creator.github.io/jak-dziala-strona-internetowa.html)
