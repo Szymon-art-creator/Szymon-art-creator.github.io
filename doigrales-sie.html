@@ -39,12 +39,13 @@ p{margin:18px 0 0;font-size:clamp(17px,3.5vw,24px);font-weight:bold;color:var(--
 .linkownia a:hover,.linkownia a:focus{color:var(--paper)}
 .stopka{position:absolute;z-index:1;left:0;right:0;bottom:14px;text-align:center;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,235,221,.85);text-shadow:0 1px 8px #000}
 
-.diablica{position:fixed;left:0;top:0;width:130px;height:170px;z-index:50;pointer-events:none;will-change:transform;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
-.diablica svg{width:100%;height:100%;display:block;overflow:visible}
-.diablica .dymek{position:absolute;left:62px;top:-6px;background:var(--paper);color:var(--ink);font-weight:bold;font-size:13px;padding:5px 9px;border-radius:999px;white-space:nowrap;border:2px solid var(--red)}
+.diablica{position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform;display:flex;flex-direction:column;align-items:center}
+.diablica .dymek{position:relative;z-index:2;background:var(--paper);color:var(--ink);font-weight:bold;font-size:16px;line-height:1.2;padding:8px 14px;border-radius:999px;white-space:nowrap;border:3px solid var(--red);box-shadow:0 6px 16px rgba(0,0,0,.55);margin-bottom:14px}
+.diablica .dymek::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--red);border-bottom:0}
+.diablica img{position:relative;z-index:1;height:240px;width:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 .zamknij-diablice{position:fixed;top:14px;right:14px;z-index:60;background:var(--red);color:#fff;border:3px solid var(--gold);border-radius:999px;padding:10px 18px;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.55)}
 .zamknij-diablice:hover,.zamknij-diablice:focus{background:#8f241f}
-@media (max-width:640px){.diablica{width:92px;height:122px}.diablica .dymek{left:44px;font-size:11px}.zamknij-diablice{font-size:14px;padding:8px 14px}}
+@media (max-width:640px){.diablica img{height:175px}.diablica .dymek{font-size:14px;padding:7px 12px;margin-bottom:12px}.zamknij-diablice{font-size:14px;padding:8px 14px}}
 @media (prefers-reduced-motion:reduce){.diablica{display:none}}
 </style>
 </head>
@@ -74,48 +75,7 @@ p{margin:18px 0 0;font-size:clamp(17px,3.5vw,24px);font-weight:bold;color:var(--
 
 <div class="diablica" id="diablica" aria-hidden="true">
 <div class="dymek">Złapię cię! 😈</div>
-<svg viewBox="0 0 130 170" role="img" aria-label="Diablica w bikini z widłami">
-<!-- ogon -->
-<path d="M38 118 Q4 128 10 96" fill="none" stroke="#b12f28" stroke-width="6" stroke-linecap="round"/>
-<path d="M10 82 L2 100 L20 100 Z" fill="#b12f28"/>
-<!-- skrzydła -->
-<path d="M48 78 Q14 58 20 34 Q38 48 44 40 Q46 62 54 70 Z" fill="#5b1a5e"/>
-<path d="M84 78 Q116 58 110 34 Q94 48 88 40 Q86 62 78 70 Z" fill="#5b1a5e"/>
-<!-- nogi -->
-<path d="M56 116 L50 152" stroke="#f2b28a" stroke-width="13" stroke-linecap="round"/>
-<path d="M76 116 L86 150" stroke="#f2b28a" stroke-width="13" stroke-linecap="round"/>
-<ellipse cx="47" cy="156" rx="10" ry="5" fill="#b12f28"/>
-<ellipse cx="89" cy="154" rx="10" ry="5" fill="#b12f28"/>
-<!-- tułów -->
-<path d="M48 72 Q66 62 84 72 L80 118 Q66 126 52 118 Z" fill="#f2b28a"/>
-<!-- bikini góra -->
-<path d="M48 78 L64 92 L50 96 Z" fill="#d92323"/>
-<path d="M84 78 L68 92 L82 96 Z" fill="#d92323"/>
-<path d="M48 78 Q66 70 84 78" fill="none" stroke="#d92323" stroke-width="4"/>
-<!-- bikini dół -->
-<path d="M51 108 L81 108 L76 122 Q66 127 56 122 Z" fill="#d92323"/>
-<!-- ręce -->
-<path d="M50 76 Q30 88 26 106" fill="none" stroke="#f2b28a" stroke-width="11" stroke-linecap="round"/>
-<path d="M82 76 Q100 84 104 98" fill="none" stroke="#f2b28a" stroke-width="11" stroke-linecap="round"/>
-<!-- widły -->
-<path d="M104 98 L116 150" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
-<path d="M104 98 L104 66 M94 66 L94 84 Q94 94 104 94 Q114 94 114 84 L114 66" fill="none" stroke="#e6b83b" stroke-width="5" stroke-linecap="round"/>
-<!-- głowa -->
-<circle cx="66" cy="42" r="27" fill="#f2b28a"/>
-<!-- włosy -->
-<path d="M39 42 Q38 12 66 12 Q94 12 93 42 Q86 24 66 24 Q46 24 39 42 Z" fill="#3a1c12"/>
-<path d="M39 40 Q34 66 44 74 Q46 52 44 38 Z" fill="#3a1c12"/>
-<path d="M93 40 Q98 66 88 74 Q86 52 88 38 Z" fill="#3a1c12"/>
-<!-- rogi -->
-<path d="M46 20 Q38 2 26 2 Q36 12 38 24 Z" fill="#d92323"/>
-<path d="M86 20 Q94 2 106 2 Q96 12 94 24 Z" fill="#d92323"/>
-<!-- twarz -->
-<circle cx="56" cy="43" r="3.2" fill="#17191c"/>
-<circle cx="76" cy="43" r="3.2" fill="#17191c"/>
-<path d="M56 55 Q66 63 76 55" fill="none" stroke="#b12f28" stroke-width="3.5" stroke-linecap="round"/>
-<circle cx="48" cy="52" r="5" fill="#f28a8a" opacity=".7"/>
-<circle cx="84" cy="52" r="5" fill="#f28a8a" opacity=".7"/>
-</svg>
+<img src="diablica.png" alt="" width="314" height="640">
 </div>
 <button class="zamknij-diablice" id="zamknijDiablice" type="button">Zamknij diablicę ✕</button>
 <script>
@@ -139,7 +99,7 @@ function krok(t){
   x+=dx*0.07;
   y+=(cy-y)*0.07;
   var podskok=Math.sin(t/160)*5;
-  d.style.transform='translate('+x+'px,'+(y+podskok)+'px)';d.querySelector('svg').style.transform='scaleX('+kierunek+')';
+  d.style.transform='translate('+x+'px,'+(y+podskok)+'px)';d.querySelector('img').style.transform='scaleX('+kierunek+')';
   requestAnimationFrame(krok);
 }
 requestAnimationFrame(krok);
