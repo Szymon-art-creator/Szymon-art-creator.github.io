@@ -75,7 +75,7 @@ p{margin:18px 0 0;font-size:clamp(17px,3.5vw,24px);font-weight:bold;color:var(--
 
 <div class="diablica" id="diablica" aria-hidden="true">
 <div class="dymek">Złapię cię! 😈</div>
-<img src="diablica.png" alt="" width="331" height="640">
+<img src="diablica.png" alt="" width="406" height="640">
 </div>
 <button class="zamknij-diablice" id="zamknijDiablice" type="button">Zamknij diablicę ✕</button>
 <script>
@@ -98,7 +98,7 @@ function krok(t){
   if(Math.abs(dx)>6)kierunek=dx>0?1:-1;
   x+=dx*0.07;
   y+=(cy-y)*0.07;
-  var podskok=Math.sin(t/110)*4;
+  var podskok=Math.sin(t/90)*6;
   d.style.transform='translate('+x+'px,'+(y+podskok)+'px)';d.querySelector('img').style.transform='scaleX('+kierunek+') rotate(4deg)';
   requestAnimationFrame(krok);
 }
