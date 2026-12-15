@@ -40,12 +40,12 @@ p{margin:18px 0 0;font-size:clamp(17px,3.5vw,24px);font-weight:bold;color:var(--
 .stopka{position:absolute;z-index:1;left:0;right:0;bottom:14px;text-align:center;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,235,221,.85);text-shadow:0 1px 8px #000}
 
 .diablica{position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform;display:flex;flex-direction:column;align-items:center}
-.diablica .dymek{position:relative;z-index:2;background:var(--paper);color:var(--ink);font-weight:bold;font-size:16px;line-height:1.2;padding:8px 14px;border-radius:999px;white-space:nowrap;border:3px solid var(--red);box-shadow:0 6px 16px rgba(0,0,0,.55);margin-bottom:14px}
+.diablica .dymek{position:relative;z-index:2;background:var(--paper);color:var(--ink);font-weight:bold;font-size:14px;line-height:1.2;padding:7px 12px;border-radius:999px;white-space:nowrap;border:3px solid var(--red);box-shadow:0 6px 16px rgba(0,0,0,.55);margin-bottom:10px}
 .diablica .dymek::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--red);border-bottom:0}
-.diablica img{position:relative;z-index:1;height:240px;width:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.diablica img{position:relative;z-index:1;height:150px;width:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 .zamknij-diablice{position:fixed;top:14px;right:14px;z-index:60;background:var(--red);color:#fff;border:3px solid var(--gold);border-radius:999px;padding:10px 18px;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.55)}
 .zamknij-diablice:hover,.zamknij-diablice:focus{background:#8f241f}
-@media (max-width:640px){.diablica img{height:175px}.diablica .dymek{font-size:14px;padding:7px 12px;margin-bottom:12px}.zamknij-diablice{font-size:14px;padding:8px 14px}}
+@media (max-width:640px){.diablica img{height:105px}.diablica .dymek{font-size:13px;padding:6px 10px;margin-bottom:9px}.zamknij-diablice{font-size:14px;padding:8px 14px}}
 @media (prefers-reduced-motion:reduce){.diablica{display:none}}
 </style>
 </head>
@@ -75,14 +75,14 @@ p{margin:18px 0 0;font-size:clamp(17px,3.5vw,24px);font-weight:bold;color:var(--
 
 <div class="diablica" id="diablica" aria-hidden="true">
 <div class="dymek">Złapię cię! 😈</div>
-<img src="diablica.png" alt="" width="314" height="640">
+<img src="diablica.png" alt="" width="331" height="640">
 </div>
 <button class="zamknij-diablice" id="zamknijDiablice" type="button">Zamknij diablicę ✕</button>
 <script>
 (function(){
 var d=document.getElementById('diablica');
 var b=document.getElementById('zamknijDiablice');
-var tx=window.innerWidth-190, ty=window.innerHeight-230;
+var tx=window.innerWidth-140, ty=window.innerHeight-170;
 var x=tx, y=ty, kierunek=1, aktywna=true;
 function cel(px,py){tx=px;ty=py;}
 window.addEventListener('mousemove',function(e){cel(e.clientX,e.clientY);},{passive:true});
@@ -98,8 +98,8 @@ function krok(t){
   if(Math.abs(dx)>6)kierunek=dx>0?1:-1;
   x+=dx*0.07;
   y+=(cy-y)*0.07;
-  var podskok=Math.sin(t/160)*5;
-  d.style.transform='translate('+x+'px,'+(y+podskok)+'px)';d.querySelector('img').style.transform='scaleX('+kierunek+')';
+  var podskok=Math.sin(t/110)*4;
+  d.style.transform='translate('+x+'px,'+(y+podskok)+'px)';d.querySelector('img').style.transform='scaleX('+kierunek+') rotate(4deg)';
   requestAnimationFrame(krok);
 }
 requestAnimationFrame(krok);
