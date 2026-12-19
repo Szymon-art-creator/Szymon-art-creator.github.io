@@ -78,3 +78,5 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [jak-dziala-strona-internetowa.html](https://szymon-art-creator.github.io/jak-dziala-strona-internetowa.html)
 - [iphone-wyspa.html](https://szymon-art-creator.github.io/iphone-wyspa.html)
 - [iphone-rozpoznawanie-dzwiekow.html](https://szymon-art-creator.github.io/iphone-rozpoznawanie-dzwiekow.html)
+
+- [Metal: heavy, thrash, death i black](https://szymon-art-creator.github.io/metal.html): genealogia, różnice, mapka scen, zespoły, nazwiska i dyskografie.
