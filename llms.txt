@@ -9,6 +9,7 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [android.html](https://szymon-art-creator.github.io/android.html)
 - [apple.html](https://szymon-art-creator.github.io/apple.html)
 - [atari.html](https://szymon-art-creator.github.io/atari.html)
+- [chiny.html](https://szymon-art-creator.github.io/chiny.html)
 - [chiny-cyfrowy-nadzor.html](https://szymon-art-creator.github.io/chiny-cyfrowy-nadzor.html)
 - [ciekawe-miejsca.html](https://szymon-art-creator.github.io/ciekawe-miejsca.html)
 - [commodore.html](https://szymon-art-creator.github.io/commodore.html)
@@ -80,3 +81,9 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [iphone-rozpoznawanie-dzwiekow.html](https://szymon-art-creator.github.io/iphone-rozpoznawanie-dzwiekow.html)
 
 - [Metal: heavy, thrash, death i black](https://szymon-art-creator.github.io/metal.html): genealogia, różnice, mapka scen, zespoły, nazwiska i dyskografie.
+- [chiny-strefa-czasowa.html](https://szymon-art-creator.github.io/chiny-strefa-czasowa.html)
+- [chiny-starozytny-manicure.html](https://szymon-art-creator.github.io/chiny-starozytny-manicure.html)
+- [chiny-pomidor-z-cukrem.html](https://szymon-art-creator.github.io/chiny-pomidor-z-cukrem.html)
+- [chiny-zhangjiajie.html](https://szymon-art-creator.github.io/chiny-zhangjiajie.html)
+- [chiny-grupy-etniczne-jezyki.html](https://szymon-art-creator.github.io/chiny-grupy-etniczne-jezyki.html)
+- [chiny-cyfrowe-id.html](https://szymon-art-creator.github.io/chiny-cyfrowe-id.html)
