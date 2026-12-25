@@ -87,3 +87,4 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [chiny-zhangjiajie.html](https://szymon-art-creator.github.io/chiny-zhangjiajie.html)
 - [chiny-grupy-etniczne-jezyki.html](https://szymon-art-creator.github.io/chiny-grupy-etniczne-jezyki.html)
 - [chiny-cyfrowe-id.html](https://szymon-art-creator.github.io/chiny-cyfrowe-id.html)
+- [iphone-bateria.html](https://szymon-art-creator.github.io/iphone-bateria.html)
