@@ -94,3 +94,4 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [iphone-mapy-offline.html](https://szymon-art-creator.github.io/iphone-mapy-offline.html)
 - [iphone-dzwieki-tla.html](https://szymon-art-creator.github.io/iphone-dzwieki-tla.html)
 - [iphone-dostep-nadzorowany.html](https://szymon-art-creator.github.io/iphone-dostep-nadzorowany.html)
+- [MMA i freak fighty](https://szymon-art-creator.github.io/mma-freak-fighty.html): KSW, FAME, Prime, Gromda: życiorysy, bilanse, mistrzowie, kategorie i występy za granicą.
