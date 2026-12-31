@@ -58,7 +58,6 @@ Sitemap: https://szymon-art-creator.github.io/sitemap.xml
 - [android-na-pc.html](https://szymon-art-creator.github.io/android-na-pc.html)
 - [orzeczenie-niepelnosprawnosci.html](https://szymon-art-creator.github.io/orzeczenie-niepelnosprawnosci.html)
 - [renta-niezdolnosc-do-pracy.html](https://szymon-art-creator.github.io/renta-niezdolnosc-do-pracy.html)
-- [co-tam-panie-w-polityce.html](https://szymon-art-creator.github.io/co-tam-panie-w-polityce.html)
 - [mp3-na-dzwonek-iphone.html](https://szymon-art-creator.github.io/mp3-na-dzwonek-iphone.html)
 - [iphone-lidar.html](https://szymon-art-creator.github.io/iphone-lidar.html)
 - [iphone-latarka.html](https://szymon-art-creator.github.io/iphone-latarka.html)
